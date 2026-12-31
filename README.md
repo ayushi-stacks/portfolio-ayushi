@@ -23,3 +23,6 @@ Open `index.html` in any modern browser (Chrome/Edge/Firefox recommended — the
 - Replace the placeholder portrait SVG in the About section with a real photo.
 - Fonts: Playfair Display, Inter, Caveat — loaded from Google Fonts.
 - Animation is CSS transitions/keyframes + light vanilla JS (no Framer Motion dependency in this static build).
+- **Images**: pages load the lighter `.webp` copies; the original `.jpg`/`.png` files sit beside them. After replacing a photo, export a new `.webp` with the same name (about 1400px wide is plenty).
+- **Link previews**: `assets/social-preview.png` and the `og:` tags in each page use the full site address. Update them if the domain changes.
+- **Sound**: off until the visitor presses the sound button.

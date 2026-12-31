@@ -4,6 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ayushi M. — Folio / 2026</title>
+<meta name="description" content="Ayushi Mandal is a software developer and designer in Kolkata. Seven project case studies across health-tech, civic tech, AI research and developer tools.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayushi Mandal — Software developer and designer">
+<meta property="og:description" content="Ayushi Mandal is a software developer and designer in Kolkata. Seven project case studies across health-tech, civic tech, AI research and developer tools.">
+<meta property="og:url" content="https://portfolio-ayushi-six.vercel.app/">
+<meta property="og:image" content="https://portfolio-ayushi-six.vercel.app/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -81,7 +91,8 @@ button{font-family:inherit;}
 .sound-bars{height:15px;display:flex;align-items:center;gap:2px;}
 .sound-bars i{display:block;width:2px;border-radius:99px;background:currentColor;animation:sound-pulse .95s ease-in-out infinite;}
 .sound-bars i:nth-child(1){height:6px;animation-delay:-.3s}.sound-bars i:nth-child(2){height:13px;animation-delay:-.55s}.sound-bars i:nth-child(3){height:9px;animation-delay:-.15s}.sound-bars i:nth-child(4){height:5px;animation-delay:-.7s}
-.ambient-toggle.muted .sound-bars i{height:2px;animation:none;opacity:.55;}
+.ambient-toggle.muted .sound-bars{display:none;}
+.ambient-toggle.muted::before{content:"\266A";font-size:18px;line-height:1;}
 @keyframes sound-pulse{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
 
 /* ---------- grain ---------- */
@@ -241,7 +252,7 @@ section.panel{position:relative; padding:120px 64px 90px; max-width:1500px; marg
 }
 @keyframes spin{to{transform:rotate(360deg);}}
 .orbit-ring circle.dashed{fill:none; stroke:var(--ink-faint); stroke-width:1; stroke-dasharray:3 5;}
-.orbit-ring text{font-size:8.6px; letter-spacing:2px; fill:var(--ink-soft); text-transform:uppercase;}
+.orbit-ring text{font-size:8px; letter-spacing:.6px; fill:var(--ink-soft); text-transform:uppercase;}
 .orbit-star{position:absolute; top:52px; right:82px; z-index:4; color:var(--rose); font-size:16px;}
 .note{position:absolute; right:-8%; top:58%; text-align:right; font-size:13px; color:var(--ink-soft); line-height:1.4; z-index:4;}
 .note .script{font-size:19px; color:var(--rose-deep); display:block; margin-bottom:4px;}
@@ -545,6 +556,22 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
 .footer-bottom{display:flex; justify-content:space-between; padding-top:22px; font-size:12.5px; color:var(--ink-faint); flex-wrap:wrap; gap:10px;}
 .footer-bottom .mid{color:var(--rose-deep);}
 
+/* ---------- site menu (appears after the intro) ---------- */
+.site-nav{
+  position:fixed; top:20px; left:50%; z-index:85; transform:translate(-50%,-12px);
+  opacity:0; visibility:hidden; transition:opacity .35s var(--ease), transform .35s var(--ease), visibility 0s .35s;
+}
+.site-nav.show{opacity:1; visibility:visible; transform:translate(-50%,0); transition-delay:0s;}
+.site-nav-links{
+  display:flex; gap:2px; padding:5px; border-radius:999px; border:1px solid rgba(43,27,31,.1);
+  background:rgba(255,247,249,.86); backdrop-filter:blur(14px); box-shadow:0 8px 24px rgba(96,44,60,.09);
+}
+.site-nav-links a{padding:8px 15px; border-radius:999px; font-size:12.5px; font-weight:500; color:var(--ink-soft); cursor:none; transition:background .25s, color .25s;}
+.site-nav-links a:hover,.site-nav-links a[aria-current]{background:var(--ink); color:var(--bg-2);}
+.site-nav a:focus-visible,.site-nav button:focus-visible{outline:2px solid var(--rose-deep); outline-offset:2px;}
+.site-nav-toggle{display:none;}
+.folio-tag{margin-right:12px;}
+
 @media (max-width:1100px){
   .ee-grid{grid-template-columns:1fr; gap:28px;}
   .ee-left{justify-content:flex-start; max-width:700px; padding:0;}
@@ -560,6 +587,17 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
   .hof-stage{--hof-radius:315px;height:460px;perspective:1200px;}
   section.panel{padding:80px 32px 64px;}
   .hero-inner{padding:28px 32px;}
+  .folio-tag{margin-right:44px;}
+  .site-nav{left:auto; right:70px; transform:translateY(-12px);}
+  .site-nav.show{transform:none;}
+  .site-nav-toggle{
+    display:block; height:40px; padding:0 18px; border-radius:999px; border:1px solid rgba(43,27,31,.13);
+    background:rgba(255,247,249,.9); backdrop-filter:blur(12px); box-shadow:0 8px 24px rgba(96,44,60,.09);
+    color:var(--ink); font-size:12.5px; font-weight:600;
+  }
+  .site-nav-links{display:none; position:absolute; top:48px; right:0; flex-direction:column; min-width:170px; padding:8px; border-radius:20px; background:#fff7f9;}
+  .site-nav.open .site-nav-links{display:flex;}
+  .site-nav-links a{padding:12px 16px; font-size:14px;}
   .about-grid{gap:36px;}
   .about-right{min-width:0;}
   .portrait-wrap{width:min(420px,86vw); max-width:100%; margin-top:32px;}
@@ -578,6 +616,9 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
 @media (max-width:640px){
   section.panel{padding:64px 20px 52px;}
   .ambient-toggle{top:14px;right:14px;width:38px;height:38px;}
+  .site-nav{top:14px; right:60px;}
+  .site-nav-toggle{height:38px;}
+  .pc-chapter{margin-right:44px;}
   .hero-inner{padding:24px 20px;}
   .hero-title{font-size:clamp(42px,14vw,56px);}
   .hero-sub{font-size:20px;}
@@ -680,9 +721,16 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
 <body class="locked">
 
 <div id="cursor"></div>
-<button class="ambient-toggle" id="ambientToggle" type="button" aria-label="Mute ambient sound" aria-pressed="true" title="Mute ambient sound">
+<button class="ambient-toggle muted" id="ambientToggle" type="button" aria-label="Play ambient sound" aria-pressed="false" title="Play ambient sound">
   <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
+
+<nav class="site-nav" id="siteNav" aria-label="Main">
+  <button class="site-nav-toggle" id="siteNavToggle" type="button" aria-expanded="false" aria-controls="siteNavLinks">Menu</button>
+  <div class="site-nav-links" id="siteNavLinks">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#offer">Services</a><a href="#projects">Projects</a><a href="#halloffame">Awards</a><a href="#connect">Contact</a>
+  </div>
+</nav>
 
 <!-- ============ HERO ============ -->
 <section id="hero">
@@ -712,6 +760,7 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
 
       <div class="hero-btn-wrap" id="heroBtnWrap">
         <button class="btn" id="learnMoreBtn">Learn more ↓</button>
+        <a class="btn" href="#projects">See projects ↓</a>
         <a class="btn solid" href="assets/Ayushi-Mandal-Resume.pdf" download="Ayushi-Mandal-Resume.pdf">Download my CV ↓</a>
       </div>
     </div>
@@ -763,12 +812,12 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
         <div class="portrait-wrap reveal-el">
           <div class="portrait-blob"></div>
           <div class="portrait">
-            <img src="assets/about/ayushi-cutout.png" alt="Ayushi Mandal" />
+            <img src="assets/about/ayushi-cutout.webp" alt="Ayushi Mandal" />
           </div>
           <svg class="orbit-ring" viewBox="0 0 190 190">
             <circle class="dashed" cx="95" cy="95" r="86"/>
             <path id="ringPath" d="M 95,9 A 86,86 0 1,1 94.9,9" fill="none"/>
-            <text><textPath xlink:href="#ringPath" href="#ringPath">DESIGNER · DEVELOPER · CREATIVE THINKER · DESIGNER · DEVELOPER · CREATIVE THINKER · </textPath></text>
+            <text textLength="536"><textPath xlink:href="#ringPath" href="#ringPath" textLength="536">DESIGNER · DEVELOPER · CREATIVE THINKER · DESIGNER · DEVELOPER · CREATIVE THINKER · </textPath></text>
           </svg>
           <div class="orbit-star">✦</div>
           <div class="note">
@@ -1084,7 +1133,7 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
       </div>
       <div class="footer-col">
         <h5>Services</h5>
-        <a href="#">Web Development</a><a href="#">App Development</a><a href="#">UI/UX Design</a><a href="#">Graphic Design</a><a href="#">Brand Design</a><a href="#">Product Design</a><a href="#">Motion &amp; Interactive</a>
+        <a href="#offer">Web Development</a><a href="#offer">App Development</a><a href="#offer">UI/UX Design</a><a href="#offer">Graphic Design</a><a href="#offer">Brand Design</a><a href="#offer">Product Design</a><a href="#offer">Motion &amp; Interactive</a>
       </div>
       <div class="footer-col">
         <h5>Let's Connect</h5>
@@ -1093,7 +1142,7 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Ayushi Mandal. All rights reserved.</span>
+      <span>© <span id="footerYear">2026</span> Ayushi Mandal. All rights reserved.</span>
       <span class="mid">Designing with purpose. Building with passion.</span>
       <span>Made with ♡ and lots of coffee.</span>
     </div>
@@ -1195,7 +1244,7 @@ const body = document.body;
 const ambientToggle = document.getElementById('ambientToggle');
 let ambientContext = null;
 let ambientMaster = null;
-let ambientMuted = false;
+let ambientMuted = true;
 let ambientSequencer = null;
 let ambientPhraseStep = 0;
 let ambientNoteBus = null;
@@ -1373,26 +1422,10 @@ ambientToggle.addEventListener('click', async ()=>{
   updateAmbientControl();
 });
 
-function unlockAmbientFromPage(event){
-  if(event.target instanceof Element && event.target.closest('#ambientToggle')) return;
-  ambientMuted = false;
-  ensureAmbientSound();
-}
-
-function requestAmbientAutoplay(){
-  ambientMuted = false;
-  ensureAmbientSound();
-}
-
-['pointerdown','touchstart','click','wheel','keydown'].forEach(eventName=>{
-  window.addEventListener(eventName, unlockAmbientFromPage, {once:true,passive:true});
-});
-window.addEventListener('load', requestAmbientAutoplay, {once:true});
-window.addEventListener('pageshow', requestAmbientAutoplay);
+// Sound is opt-in: it only ever starts from the sound button.
 document.addEventListener('visibilitychange', ()=>{
   if(document.visibilityState === 'visible' && !ambientMuted) ensureAmbientSound();
 });
-requestAmbientAutoplay();
 
 function waitForTransform(element, timeout = 1400){
   return new Promise(resolve=>{
@@ -1482,6 +1515,58 @@ if(location.hash && location.hash !== '#hero'){
   });
 }
 
+/* ---------------- site menu + in-page links ---------------- */
+const siteNav = document.getElementById('siteNav');
+const siteNavToggle = document.getElementById('siteNavToggle');
+const siteNavLinks = [...siteNav.querySelectorAll('a')];
+
+function setMenuOpen(open){
+  siteNav.classList.toggle('open', open);
+  siteNavToggle.setAttribute('aria-expanded', String(open));
+}
+function updateSiteNav(){
+  const show = !body.classList.contains('locked') && window.scrollY > window.innerHeight * .5;
+  siteNav.classList.toggle('show', show);
+  if(!show) setMenuOpen(false);
+  let current = null;
+  siteNavLinks.forEach(link=>{
+    if(document.querySelector(link.hash).getBoundingClientRect().top < window.innerHeight * .4) current = link;
+  });
+  siteNavLinks.forEach(link=> link === current ? link.setAttribute('aria-current','true') : link.removeAttribute('aria-current'));
+}
+// Opens the page straight at a section, from any stage of the intro.
+function goToSection(target){
+  if(stage !== 'page'){
+    busy = true;
+    hero.classList.add('gone');
+    cover.classList.add('up','settled');
+    [coverBackBtn,pcKicker,pcHeading,pcSub,pcCta].forEach(el=>el.classList.add('reveal'));
+    body.classList.remove('locked');
+    target.scrollIntoView({behavior:'auto', block:'start'});
+    setTimeout(()=>{ stage = 'page'; busy = false; updateSiteNav(); }, 100);
+  } else {
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+document.addEventListener('click', e=>{
+  const link = e.target.closest('a[href^="#"]');
+  const target = link && link.hash.length > 1 && document.querySelector(link.hash);
+  if(target){
+    e.preventDefault();
+    history.replaceState(null, '', link.hash);
+    goToSection(target);
+  }
+  if(link || !e.target.closest('#siteNav')) setMenuOpen(false);
+});
+siteNavToggle.addEventListener('click', ()=> setMenuOpen(!siteNav.classList.contains('open')));
+window.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && siteNav.classList.contains('open')){ setMenuOpen(false); siteNavToggle.focus(); }
+});
+window.addEventListener('scroll', updateSiteNav, {passive:true});
+window.addEventListener('resize', updateSiteNav);
+updateSiteNav();
+document.getElementById('footerYear').textContent = new Date().getFullYear();
+
 document.getElementById('learnMoreBtn').addEventListener('click', heroToCover);
 document.getElementById('enterCoverBtn').addEventListener('click', coverToAbout);
 coverBackBtn.addEventListener('click', coverToHero);
@@ -1566,7 +1651,7 @@ const projects = [
     cat: "EMERGENCY COORDINATION · FULL-STACK", name: "ResQ",
     tagline: "Where a community need meets a nearby resource.",
     desc: "A role-aware response platform that matches requests with volunteers, organisations and available resources using transparent, deterministic logic.",
-    previewImage: "assets/resq/home.png", previewAlt: "ResQ emergency coordination dashboard with requests, resources and live map",
+    previewImage: "assets/resq/home.webp", previewAlt: "ResQ emergency coordination dashboard with requests, resources and live map",
     tags: ["Next.js","Neon","Prisma","Leaflet"], caseUrl: "case-studies/resq.html", projectUrl: "https://resq-relief.vercel.app/", codeUrl: "https://github.com/ayushi-stacks/ResQ", accent: "#e76752",
     tilt: "2deg",
     wire: [ {t:"nav-mobile"}, {t:"stat-cards"}, {t:"list"}, {t:"tab-bar"} ]
@@ -1588,7 +1673,7 @@ const projects = [
     tagline: "A source-backed Life Canvas for connected work.",
     desc: "A personal intelligence environment that normalizes GitHub and Google signals into a focused relationship canvas, analysis rail and contextual command surface.",
     tags: ["Next.js","Cloudflare D1","OAuth","TypeScript"], caseUrl: "case-studies/novi.html", projectUrl: "https://novi-ai-six.vercel.app", codeUrl: "https://github.com/ayushi-stacks/Novi-AI", accent: "#9d79ee",
-    previewImage: "assets/novi/canvas.png", previewAlt: "NOVI Life Canvas connecting projects, people and source activity",
+    previewImage: "assets/novi/canvas.webp", previewAlt: "NOVI Life Canvas connecting projects, people and source activity",
     tilt: "1.5deg",
     wire: [ {t:"sidebar"}, {t:"chart-row"}, {t:"table"}, {t:"footer"} ]
   },
@@ -1597,7 +1682,7 @@ const projects = [
     tagline: "One guided examination journey, every dependency visible.",
     desc: "An auditable candidate platform connecting eligibility, documents, payments, identity review, admit cards and results through deterministic state models.",
     tags: ["Next.js","PostgreSQL","Prisma","305 tests"], caseUrl: "case-studies/nta.html", projectUrl: "https://nta-candidate-os.vercel.app", codeUrl: "https://github.com/ayushi-stacks/NTA-Candidate-OS", accent: "#d58d29",
-    previewImage: "assets/nta/public-portal-hero.png", previewAlt: "Candidate OS public examination portal",
+    previewImage: "assets/nta/public-portal-hero.webp", previewAlt: "Candidate OS public examination portal",
     tilt: "-1deg", wire: [ {t:"sidebar"}, {t:"chart-row"}, {t:"table"}, {t:"footer"} ]
   },
   {
@@ -1605,7 +1690,7 @@ const projects = [
     tagline: "Research as a connected universe—not a results list.",
     desc: "A cinematic observatory that turns papers, concepts, authors, timelines and collections into continuous paths for understanding unfamiliar AI fields.",
     tags: ["Next.js","React","TypeScript","Local Storage"], caseUrl: "case-studies/atlas.html", projectUrl: "https://atlas-ai-research-observatory.vercel.app", codeUrl: "https://github.com/ayushi-stacks/atlas-ai-research-observatory", accent: "#b7973f",
-    previewImage: "assets/atlas/universe.png", previewAlt: "ATLAS AI Research Observatory universe home",
+    previewImage: "assets/atlas/universe.webp", previewAlt: "ATLAS AI Research Observatory universe home",
     tilt: "1.25deg", wire: [ {t:"hero-editorial"}, {t:"article"}, {t:"grid2"}, {t:"footer"} ]
   },
   {
@@ -1711,6 +1796,7 @@ projects.forEach((p, i)=>{
       <div class="proj-actions">
         <a class="btn solid" href="${p.caseUrl}">View case study →</a>
         ${p.projectUrl ? `<a class="btn" href="${p.projectUrl}" target="_blank" rel="noreferrer">View live project ↗</a>` : ''}
+        ${p.codeUrl ? `<a class="btn" href="${p.codeUrl}" target="_blank" rel="noreferrer" aria-label="${p.name} code on GitHub">GitHub ↗</a>` : ''}
       </div>
     </div>
     <div class="wire-frame" data-label="${p.name}" style="--tilt:${p.tilt};--project-accent:${p.accent};">
