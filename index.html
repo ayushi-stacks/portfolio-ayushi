@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ayushi M. — Folio / 2026</title>
-<meta name="description" content="Ayushi Mandal is a software developer and designer in Kolkata. Seven project case studies across health-tech, civic tech, AI research and developer tools.">
+<meta name="description" content="Ayushi Mandal is a software developer and designer in Kolkata. Nine project case studies across health-tech, civic tech, AI research and developer tools.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ayushi Mandal — Software developer and designer">
-<meta property="og:description" content="Ayushi Mandal is a software developer and designer in Kolkata. Seven project case studies across health-tech, civic tech, AI research and developer tools.">
+<meta property="og:description" content="Ayushi Mandal is a software developer and designer in Kolkata. Nine project case studies across health-tech, civic tech, AI research and developer tools.">
 <meta property="og:url" content="https://portfolio-ayushi-six.vercel.app/">
 <meta property="og:image" content="https://portfolio-ayushi-six.vercel.app/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@ body{
   font-family:'Inter',sans-serif;
   color:var(--ink);
   background:var(--bg-2);
-  overflow-x:hidden;
+  overflow-x:hidden; overflow-x:clip;
   cursor:none;
 }
 body.locked{overflow-y:hidden; height:100vh;}
@@ -404,23 +404,34 @@ section.panel{position:relative; padding:120px 64px 90px; max-width:1500px; marg
 
 /* ===== OFFER ===== */
 #offer{background:var(--bg-1);}
-.offer-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:50px;}
-.offer-title{font-size:clamp(32px,4.4vw,50px); font-weight:600; line-height:1.15;}
-.offer-title i{color:var(--rose-deep); font-style:italic; font-weight:500;}
-.offer-p{color:var(--ink-soft); font-size:14.5px; max-width:340px; margin-top:18px; line-height:1.65;}
-.offer-note{font-size:16px; color:var(--rose-deep); text-align:right; max-width:200px; line-height:1.4;}
-.offer-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
-.offer-grid.row2{grid-template-columns:repeat(4,1fr); margin-top:22px;}
-.offer-card{
-  background:var(--card); border:1px solid var(--line-soft); border-radius:20px; padding:30px 26px;
-  transition:transform .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease);
-}
-.offer-card:hover{transform:translateY(-6px); border-color:var(--rose); box-shadow:0 18px 34px rgba(180,90,110,.16);}
-.offer-icon{width:52px; height:52px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:20px;}
-.offer-card h4{font-family:'Playfair Display',serif; font-size:19px; margin:0 0 10px; font-weight:600;}
-.offer-card p{font-size:13px; color:var(--ink-soft); line-height:1.55; margin:0 0 16px; min-height:56px;}
-.offer-tags{display:flex; flex-wrap:wrap; gap:8px;}
-.offer-tags span{font-size:11px; background:#fff; border-radius:6px; padding:5px 10px; color:var(--ink-soft);}
+.make{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); grid-template-areas:"head stage" "list stage"; column-gap:clamp(36px,6vw,96px); margin-top:26px;}
+.make-head{grid-area:head; padding-bottom:9vh;}
+.make-title{font-size:clamp(44px,6vw,86px); font-weight:600; line-height:1.02; letter-spacing:-.025em; margin:0;}
+.make-title i{display:block; color:var(--rose-deep); font-style:italic; font-weight:500;}
+.make-p{color:var(--ink-soft); font-size:15.5px; max-width:44ch; margin:26px 0 0; line-height:1.7;}
+.make-list{grid-area:list; list-style:none; margin:0; padding:0 0 12vh;}
+.make-row{padding:0 0 clamp(54px,8.5vh,84px);}
+.make-row:last-child{padding-bottom:0;}
+.make-row h3{position:relative; display:inline-block; margin:0; font:500 clamp(34px,4.1vw,60px)/1.06 'Playfair Display',serif; letter-spacing:-.02em; color:rgba(43,27,31,.32); transition:color .5s var(--ease), transform .5s var(--ease);}
+.make-row h3 svg{position:absolute; left:0; bottom:-12px; width:100%; height:12px; overflow:visible; fill:none; stroke:var(--rose); stroke-width:2.5; stroke-linecap:round; clip-path:inset(-4px 100% -4px 0); transition:clip-path .7s var(--ease);}
+.make-row.on h3{color:var(--ink);}
+.make-row.on h3 svg{clip-path:inset(-4px -2px -4px -2px);}
+.make-row p{margin:20px 0 0; max-width:42ch; font-size:15.5px; line-height:1.65; color:var(--ink-soft);}
+.make-row .with{margin-top:8px; font:italic 500 16px/1.5 'Playfair Display',serif; color:var(--rose-deep);}
+.make-stage{grid-area:stage; position:sticky; top:max(84px,calc(50vh - 300px)); height:min(600px,calc(100vh - 120px)); align-self:start;}
+.make-view{position:absolute; inset:0; container-type:size;}
+.make-view::before{content:""; position:absolute; left:50%; top:50%; width:min(88cqw,88cqh); aspect-ratio:1; border-radius:50%; background:linear-gradient(160deg,#eeaabf,#f7d3dd 70%); translate:-50% -50%; opacity:.75;}
+.make-frame{--a:1.35; --w:84cqw; --h:62cqh; --r:22px; --t:-2.5deg; position:absolute; left:50%; top:47%; width:min(var(--w),calc(var(--h)*var(--a))); aspect-ratio:var(--a); border-radius:var(--r); transform:translate(-50%,-50%) rotate(var(--t)); overflow:hidden; background:#fffafb; box-shadow:0 0 0 6px #fffafb,0 30px 60px rgba(105,45,62,.26); transition:width .85s var(--ease), aspect-ratio .85s var(--ease), border-radius .85s var(--ease), transform .85s var(--ease), box-shadow .6s;}
+.make-frame>*{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 0; opacity:0; transition:opacity .5s ease;}
+.make-frame>.on{opacity:1;}
+.make-frame .sketch{padding:5%; fill:none; stroke:#7d5a63; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round;}
+.make-stage[data-at="0"] .make-frame{--a:2.105; --w:100cqw; --h:80cqh; --r:14px; --t:1.2deg;}
+.make-stage[data-at="1"] .make-frame{--a:.4538; --w:60cqw; --h:86cqh; --r:34px; --t:3deg;}
+.make-stage[data-at="2"] .make-frame{--a:1.333; --w:96cqw; --h:78cqh; --r:20px; --t:-1.5deg;}
+.make-stage[data-at="3"] .make-frame{--a:.763; --w:80cqw; --h:85cqh; --r:2px; --t:-3.5deg;}
+.make-stage[data-at="4"] .make-frame{--a:.5905; --w:70cqw; --h:87cqh; --r:6px; --t:2.5deg;}
+.make-stage[data-at="5"] .make-frame{--a:2.105; --w:100cqw; --h:80cqh; --r:14px; --t:-1.2deg;}
+.make-cap{position:absolute; left:0; right:0; bottom:-6px; margin:0; text-align:center; font-size:26px; line-height:1; color:var(--rose-deep);}
 
 /* ===== PROJECTS (section 05) ===== */
 #projects{background:linear-gradient(175deg,var(--bg-2),var(--bg-1) 70%); position:relative; overflow:hidden;}
@@ -492,7 +503,7 @@ section.panel{position:relative; padding:120px 64px 90px; max-width:1500px; marg
 
 .proj-thumbs{display:flex; gap:12px; margin-top:44px; overflow-x:auto; padding-bottom:6px;}
 .proj-thumb{
-  flex:0 0 140px; border-radius:14px; border:1px solid var(--line-soft); background:var(--card);
+  flex:0 1 140px; min-width:116px; border-radius:14px; border:1px solid var(--line-soft); background:var(--card);
   padding:10px; cursor:none; transition:transform .3s var(--ease), border-color .3s var(--ease), opacity .3s var(--ease);
   opacity:.55;
 }
@@ -514,7 +525,7 @@ section.panel{position:relative; padding:120px 64px 90px; max-width:1500px; marg
 .hof-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:hof-track-rotation 22s linear infinite;will-change:transform;}
 .hof-stage:has(.hof-card:is(:hover,:focus-visible)) .hof-ring,.hof-stage.is-paused .hof-ring{animation-play-state:paused;}
 @keyframes hof-track-rotation{from{transform:rotateY(0deg);}to{transform:rotateY(-360deg);}}
-.hof-card{position:absolute;left:0;top:0;width:300px;min-height:270px;padding:46px 26px 24px;border:1px solid rgba(176,79,106,.2);border-radius:24px;background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(255,244,247,.8));box-shadow:0 24px 52px rgba(105,45,62,.17);transform:translate(-50%,-50%) rotateY(calc(var(--i) * 60deg)) translateZ(var(--hof-radius));transform-style:preserve-3d;backface-visibility:hidden;}
+.hof-card{position:absolute;left:0;top:0;width:300px;min-height:270px;padding:46px 26px 24px;border:1px solid rgba(176,79,106,.2);border-radius:24px;background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(255,244,247,.8));box-shadow:0 24px 52px rgba(105,45,62,.17);transform:translate(-50%,-50%) rotateY(calc(var(--i) * 51.4286deg)) translateZ(var(--hof-radius));transform-style:preserve-3d;backface-visibility:hidden;}
 .award-emblem{position:absolute;right:24px;top:-34px;z-index:7;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff7e6;border:1px solid rgba(176,79,106,.18);font-size:38px;filter:drop-shadow(0 0 8px rgba(255,193,72,.72));animation:award-glow 2.2s ease-in-out infinite;}
 .hof-card:nth-child(2n) .award-emblem{animation-delay:.45s}.hof-card:nth-child(3n) .award-emblem{animation-delay:.9s}
 @keyframes award-glow{0%,100%{box-shadow:0 0 0 0 rgba(255,190,60,.16);filter:drop-shadow(0 0 5px rgba(255,193,72,.48))}50%{box-shadow:0 0 0 13px rgba(255,190,60,0);filter:drop-shadow(0 0 17px rgba(255,193,72,.95))}}
@@ -577,7 +588,6 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
   .ee-left{justify-content:flex-start; max-width:700px; padding:0;}
   .ee-desc{max-width:620px; margin-top:36px;}
   .ee-note{margin-top:22px;}
-  .offer-grid.row2{grid-template-columns:repeat(2,minmax(0,1fr));}
   .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 
@@ -603,8 +613,13 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
   .portrait-wrap{width:min(420px,86vw); max-width:100%; margin-top:32px;}
   .note{right:0;}
   .dot-accent{right:0;}
-  .offer-grid,.offer-grid.row2{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .offer-card{min-width:0;}
+  .make{grid-template-columns:minmax(0,1fr); grid-template-areas:"head" "stage" "list";}
+  .make-head{padding-bottom:26px;}
+  .make-stage{top:0; z-index:2; height:46vh; height:46svh; margin-inline:-32px; background:var(--bg-1);}
+  .make-view::before{display:none;}
+  .make-view{inset:68px 32px 16px;}
+  .make-stage::after{content:""; position:absolute; left:0; right:0; top:100%; height:44px; background:linear-gradient(var(--bg-1),rgba(249,221,230,0)); pointer-events:none;}
+  .make-list{padding-top:52px;}
   .proj-stage{grid-template-columns:1fr; gap:28px;}
   .proj-rail{flex-direction:row; justify-content:space-between;}
   .proj-track-line{display:none;}
@@ -630,17 +645,19 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
   .pc-heading{margin:0 20px; font-size:clamp(58px,17.5vw,80px); line-height:.9; letter-spacing:-.07em;}
   .pc-sub{font-size:17px; margin:24px 20px 0;}
   .pc-cta{left:20px; bottom:28px;}
-  .about-heading,.ee-title,.sk-heading,.offer-title,.proj-title,.hof-title,.connect-title{overflow-wrap:anywhere;}
+  .about-heading,.ee-title,.sk-heading,.make-title,.proj-title,.hof-title,.connect-title{overflow-wrap:anywhere;}
   .about-grid{margin-top:28px;}
   .portrait-wrap{width:min(340px,88vw); margin-top:18px;}
   .portrait img{width:142%; left:51%; top:-49%;}
   .orbit-wrap{display:none;}
   .tooltip{display:none;}
-  .offer-head{flex-direction:column; gap:18px; margin-bottom:32px;}
-  .offer-note{text-align:left; max-width:none;}
-  .offer-grid,.offer-grid.row2{grid-template-columns:1fr; gap:16px; margin-top:16px;}
-  .offer-card{padding:24px 20px;}
-  .offer-card p{min-height:0;}
+  .make-stage{margin-inline:-20px;}
+  .make-view{inset:62px 20px 14px;}
+  .make-cap{font-size:21px;}
+  .make-row{padding-bottom:64px;}
+  .make-row p{margin-top:16px; font-size:15px;}
+  .make-frame{box-shadow:0 0 0 4px #fffafb,0 16px 34px rgba(105,45,62,.24);}
+  .make-stage[data-at="1"] .make-frame{--r:20px;}
   .proj-head{margin-bottom:36px;}
   .proj-rail{justify-content:flex-start; gap:14px;}
   .proj-count{margin-right:auto;}
@@ -696,8 +713,8 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
   .skill-ledger{grid-template-columns:1fr;gap:10px;margin-top:26px;}
   .skill-group{padding:16px;}
   .hof-carousel{margin-top:24px;}
-  .hof-stage{--hof-radius:170px;height:356px;margin-inline:-20px;perspective:760px;perspective-origin:50% 46%;}
-  .hof-ring{top:48%;animation-duration:26s;}
+  .hof-stage{--hof-radius:180px;height:396px;margin-inline:-20px;perspective:760px;perspective-origin:50% 46%;}
+  .hof-ring{top:52%;animation-duration:26s;}
   .hof-stage::before{top:65%;width:430px;height:160px;}
   .hof-stage::after{top:64%;width:55%;height:17px;}
   .hof-card{width:min(168px,50vw);min-height:220px;padding:32px 14px 14px;border-radius:18px;background:#fff9fb;box-shadow:0 18px 38px rgba(105,45,62,.16);pointer-events:none;}
@@ -709,7 +726,14 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
 }
 
 @media (max-width:370px){
-  .hof-stage{--hof-radius:160px;height:344px;}
+  .hof-stage{--hof-radius:174px;height:384px;}
+}
+
+@media (max-width:900px) and (max-height:480px){
+  .make-stage{position:relative; height:300px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .make-frame,.make-frame>*,.make-row h3,.make-row h3 svg{transition:none;}
 }
 
 @media (pointer:coarse){
@@ -968,53 +992,31 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
   <!-- ===== WHAT I OFFER ===== -->
   <section class="panel" id="offer">
     <div class="eyebrow"><span class="num">03</span><span class="arrow-line"></span> WHAT I OFFER</div>
-    <div class="offer-head">
-      <div>
-        <h2 class="offer-title serif reveal-el">What I do <br><i>with purpose.</i></h2>
-        <p class="offer-p reveal-el">A rough brief can become a working site, a mobile flow, a visual system or the whole product. I handle the part where code and design have to agree.</p>
+    <div class="make" id="make">
+      <div class="make-head">
+        <h2 class="make-title serif reveal-el">Bring me <i>a rough idea.</i></h2>
+        <p class="make-p reveal-el">It can become a working site, a mobile flow, a visual system or the whole product. I handle the part where code and design have to agree.</p>
       </div>
-      <div class="offer-note script reveal-el">From concept to<br>code, design to deploy. ↘</div>
-    </div>
-
-    <div class="offer-grid">
-      <div class="offer-card reveal-el">
-        <div class="offer-icon">💻</div><h4 class="serif">Web Development</h4>
-        <p>Responsive sites that load quickly and don't fall apart when the screen or content changes.</p>
-        <div class="offer-tags"><span>React</span><span>TypeScript</span><span>Tailwind</span></div>
-      </div>
-      <div class="offer-card reveal-el">
-        <div class="offer-icon">📱</div><h4 class="serif">App Development</h4>
-        <p>Cross-platform apps with clear navigation and fewer taps between intent and action.</p>
-        <div class="offer-tags"><span>React Native</span><span>Expo</span><span>Firebase</span></div>
-      </div>
-      <div class="offer-card reveal-el">
-        <div class="offer-icon">✒️</div><h4 class="serif">UI/UX Design</h4>
-        <p>Interfaces with legible hierarchy and sensible states, without decoration getting in the way.</p>
-        <div class="offer-tags"><span>Figma</span><span>Prototyping</span><span>Wireframing</span></div>
-      </div>
-    </div>
-
-    <div class="offer-grid row2">
-      <div class="offer-card reveal-el">
-        <div class="offer-icon">🎨</div><h4 class="serif">Graphic Design</h4>
-        <p>Visual work for campaigns, social channels and print without losing the brand between formats.</p>
-        <div class="offer-tags"><span>Branding</span><span>Social Media</span><span>Print</span></div>
-      </div>
-      <div class="offer-card reveal-el">
-        <div class="offer-icon">🏷️</div><h4 class="serif">Brand Design</h4>
-        <p>Logos, colour, type and rules people can use without guessing what belongs.</p>
-        <div class="offer-tags"><span>Logo Design</span><span>Branding</span><span>Guidelines</span></div>
-      </div>
-      <div class="offer-card reveal-el">
-        <div class="offer-icon">📦</div><h4 class="serif">Product Design</h4>
-        <p>Flows and systems shaped around what people need to do, including the awkward edge cases.</p>
-        <div class="offer-tags"><span>User Research</span><span>UX Strategy</span><span>Design Systems</span></div>
-      </div>
-      <div class="offer-card reveal-el">
-        <div class="offer-icon">💬</div><h4 class="serif">Motion &amp; Interactive</h4>
-        <p>Motion that explains a change or rewards an action, instead of moving for the sake of it.</p>
-        <div class="offer-tags"><span>Framer Motion</span><span>Lottie</span><span>Animations</span></div>
-      </div>
+      <div class="make-stage" id="makeStage"><div class="make-view">
+        <div class="make-frame">
+          <svg class="sketch on" viewBox="0 0 400 296" aria-hidden="true"><path d="M8 14Q200 6 392 12Q396 150 390 286Q200 292 10 284Q4 150 8 14M9 48Q200 43 391 49M24 31h.1M40 30h.1M56 31h.1M36 84Q100 78 178 85M36 106Q90 101 150 107M36 140Q110 135 186 141M37 157Q100 153 168 158M38 188Q36 212 40 218Q80 221 118 217Q121 200 117 187Q76 184 38 188M226 82Q300 77 364 83Q368 160 362 216Q290 221 228 214Q222 150 226 82M228 212Q262 158 286 178Q312 126 362 194M250 112Q262 100 270 113Q264 126 250 112M36 252Q120 246 176 252M226 252Q300 247 362 251"/></svg>
+          <img src="assets/make/site.webp" width="1200" height="570" alt="ResQ website home page" loading="lazy">
+          <img src="assets/make/app.webp" width="520" height="1146" alt="Haemologix donor app dashboard" loading="lazy">
+          <img src="assets/make/screens.webp" width="1200" height="900" alt="Three CivicLens app screens: home, map and report" loading="lazy">
+          <img src="assets/make/poster.webp" width="528" height="692" alt="Concert poster designed by Ayushi" loading="lazy">
+          <img src="assets/make/brand.webp" width="522" height="884" alt="Aloe Aura brand board with logo, colours, type and packaging" loading="lazy">
+          <img src="assets/make/product.webp" width="1200" height="570" alt="Haemologix hospital dashboard" loading="lazy">
+        </div>
+        <p class="make-cap script" id="makeCap">your rough idea</p>
+      </div></div>
+      <ol class="make-list" id="makeList">
+        <li class="make-row reveal-el"><h3>Websites<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8Q50 1 98 6T198 4"/></svg></h3><p>Responsive sites that load quickly and don't fall apart when the screen or content changes.</p><p class="with">React, TypeScript, Tailwind</p></li>
+        <li class="make-row reveal-el"><h3>Apps<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8Q50 1 98 6T198 4"/></svg></h3><p>Cross-platform apps with clear navigation and fewer taps between intent and action.</p><p class="with">React Native, Expo, Firebase</p></li>
+        <li class="make-row reveal-el"><h3>Interfaces<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8Q50 1 98 6T198 4"/></svg></h3><p>Interfaces with legible hierarchy and sensible states, without decoration getting in the way.</p><p class="with">Figma, prototyping, wireframing</p></li>
+        <li class="make-row reveal-el"><h3>Graphics<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8Q50 1 98 6T198 4"/></svg></h3><p>Visual work for campaigns, social channels and print without losing the brand between formats.</p><p class="with">Branding, social media, print</p></li>
+        <li class="make-row reveal-el"><h3>Brands<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8Q50 1 98 6T198 4"/></svg></h3><p>Logos, colour, type and rules people can use without guessing what belongs.</p><p class="with">Logo design, branding, guidelines</p></li>
+        <li class="make-row reveal-el"><h3>Products<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8Q50 1 98 6T198 4"/></svg></h3><p>Flows and systems shaped around what people need to do, including the awkward edge cases.</p><p class="with">User research, UX strategy, design systems</p></li>
+      </ol>
     </div>
 
     <div class="ticker-strip reveal-el">
@@ -1034,14 +1036,14 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
     <div class="eyebrow"><span class="num">04</span><span class="arrow-line"></span> SELECTED PROJECTS</div>
 
     <div class="proj-head">
-      <h2 class="proj-title serif reveal-el">Seven systems, <i>each with its own story.</i></h2>
-      <p class="proj-sub reveal-el">Seven projects across blood logistics, civic reporting, public exams, AI research and developer tooling. The case studies keep the trade-offs, wrong turns and working screens.</p>
+      <h2 class="proj-title serif reveal-el">Nine systems, <i>each with its own story.</i></h2>
+      <p class="proj-sub reveal-el">Nine projects across blood logistics, civic reporting, public exams, AI research and developer tooling. The case studies keep the trade-offs, wrong turns and working screens.</p>
     </div>
 
     <div class="proj-stage reveal-el">
       <div class="proj-rail">
         <button class="proj-navbtn" id="projPrev" aria-label="Previous project">↑</button>
-        <div class="proj-count"><b id="projIndexNum">01</b>/ <span id="projTotalNum">04</span></div>
+        <div class="proj-count"><b id="projIndexNum">01</b>/ <span id="projTotalNum">09</span></div>
         <div class="proj-track-line"><div class="proj-track-fill" id="projTrackFill"></div></div>
         <button class="proj-navbtn" id="projNext" aria-label="Next project">↓</button>
       </div>
@@ -1059,18 +1061,19 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
     <div class="eyebrow"><span class="num">05</span><span class="arrow-line"></span> HALL OF FAME</div>
     <div class="hof-head">
       <h2 class="hof-title serif reveal-el">My own <i>hall of fame.</i></h2>
-      <p class="hof-sub reveal-el">One win, two podium finishes and three finalist runs. The late nights finally have somewhere to live.</p>
+      <p class="hof-sub reveal-el">One win, two podium finishes and four finalist runs. The late nights finally have somewhere to live.</p>
     </div>
 
     <div class="hof-carousel reveal-el" id="hofCarousel" aria-roledescription="carousel" aria-label="Achievements carousel">
       <div class="hof-stage">
         <div class="hof-ring">
-          <article class="hof-card" style="--i:0"><span class="award-emblem" aria-hidden="true">🏅</span><span class="award-result">Finalists</span><h3>SIPS 2026</h3><p class="award-place">Indian Institute of Management Bangalore</p><div class="award-meta"><span>Issued Aug 2026</span><span>Entrepreneurship</span></div></article>
-          <article class="hof-card" style="--i:1"><span class="award-emblem" aria-hidden="true">🥉</span><span class="award-result">2nd runner-up</span><h3>LaunchX · E-Summit 2025</h3><p class="award-place">Jadavpur University</p><div class="award-meta"><span>Issued Nov 2025</span><span>B2B · SaaS</span></div></article>
-          <article class="hof-card" style="--i:2"><span class="award-emblem" aria-hidden="true">🏆</span><span class="award-result">Winner</span><h3>Tech-a-Thon 2025</h3><p class="award-place">BITS Mesra</p><div class="award-meta"><span>Issued Sep 2025</span><span>Web Development · Agentic AI</span></div></article>
-          <article class="hof-card" style="--i:3"><span class="award-emblem" aria-hidden="true">🥉</span><span class="award-result">2nd runner-up</span><h3>23Ventures 2025</h3><p class="award-place">23 Ventures</p><div class="award-meta"><span>Issued Sep 2025</span><span>Business Planning · Entrepreneurship</span></div></article>
-          <article class="hof-card" style="--i:4"><span class="award-emblem" aria-hidden="true">🏅</span><span class="award-result">Finalists</span><h3>COMPOSIT 2K25</h3><p class="award-place">Annual Fest of the Metallurgy Department · IIT Kharagpur</p><div class="award-meta"><span>2025</span><span>Product Pitch</span></div></article>
-          <article class="hof-card" style="--i:5"><span class="award-emblem" aria-hidden="true">🏅</span><span class="award-result">Finalists</span><h3>RHAPSODY 2K25</h3><p class="award-place">Indian Institute of Science Bangalore</p><div class="award-meta"><span>2025</span><span>Innovation · Pitching</span></div></article>
+          <article class="hof-card" style="--i:0"><span class="award-emblem" aria-hidden="true">🏅</span><span class="award-result">Finalist</span><h3>Studio One Buildathon 2026</h3><p class="award-place">Top 30</p><div class="award-meta"><span>2026</span><span>Buildathon</span></div></article>
+          <article class="hof-card" style="--i:1"><span class="award-emblem" aria-hidden="true">🏅</span><span class="award-result">Finalists</span><h3>SIPS 2026</h3><p class="award-place">Indian Institute of Management Bangalore</p><div class="award-meta"><span>Issued Aug 2026</span><span>Entrepreneurship</span></div></article>
+          <article class="hof-card" style="--i:2"><span class="award-emblem" aria-hidden="true">🥉</span><span class="award-result">2nd runner-up</span><h3>LaunchX · E-Summit 2025</h3><p class="award-place">Jadavpur University</p><div class="award-meta"><span>Issued Nov 2025</span><span>B2B · SaaS</span></div></article>
+          <article class="hof-card" style="--i:3"><span class="award-emblem" aria-hidden="true">🏆</span><span class="award-result">Winner</span><h3>Tech-a-Thon 2025</h3><p class="award-place">BITS Mesra</p><div class="award-meta"><span>Issued Sep 2025</span><span>Web Development · Agentic AI</span></div></article>
+          <article class="hof-card" style="--i:4"><span class="award-emblem" aria-hidden="true">🥉</span><span class="award-result">2nd runner-up</span><h3>23Ventures 2025</h3><p class="award-place">23 Ventures</p><div class="award-meta"><span>Issued Sep 2025</span><span>Business Planning · Entrepreneurship</span></div></article>
+          <article class="hof-card" style="--i:5"><span class="award-emblem" aria-hidden="true">🏅</span><span class="award-result">Finalists</span><h3>COMPOSIT 2K25</h3><p class="award-place">Annual Fest of the Metallurgy Department · IIT Kharagpur</p><div class="award-meta"><span>2025</span><span>Product Pitch</span></div></article>
+          <article class="hof-card" style="--i:6"><span class="award-emblem" aria-hidden="true">🏅</span><span class="award-result">Finalists</span><h3>RHAPSODY 2K25</h3><p class="award-place">Indian Institute of Science Bangalore</p><div class="award-meta"><span>2025</span><span>Innovation · Pitching</span></div></article>
         </div>
       </div>
     </div>
@@ -1133,7 +1136,7 @@ footer{background:var(--bg-1); padding:70px 64px 30px; position:relative;}
       </div>
       <div class="footer-col">
         <h5>Services</h5>
-        <a href="#offer">Web Development</a><a href="#offer">App Development</a><a href="#offer">UI/UX Design</a><a href="#offer">Graphic Design</a><a href="#offer">Brand Design</a><a href="#offer">Product Design</a><a href="#offer">Motion &amp; Interactive</a>
+        <a href="#offer">Web Development</a><a href="#offer">App Development</a><a href="#offer">UI/UX Design</a><a href="#offer">Graphic Design</a><a href="#offer">Brand Design</a><a href="#offer">Product Design</a>
       </div>
       <div class="footer-col">
         <h5>Let's Connect</h5>
@@ -1157,12 +1160,12 @@ window.addEventListener('mousemove', e=>{
   cursor.style.top = e.clientY+'px';
 });
 document.addEventListener('mouseover', e=>{
-  if(e.target.closest('button, a, .skill-pill, .tag, .contact-row, .offer-card, .exp-card, .proj-thumb, .wire-frame, .hof-card')){
+  if(e.target.closest('button, a, .skill-pill, .tag, .contact-row, .make-row h3, .exp-card, .proj-thumb, .wire-frame, .hof-card')){
     cursor.classList.add('hover');
   }
 });
 document.addEventListener('mouseout', e=>{
-  if(e.target.closest('button, a, .skill-pill, .tag, .contact-row, .offer-card, .exp-card, .proj-thumb, .wire-frame, .hof-card')){
+  if(e.target.closest('button, a, .skill-pill, .tag, .contact-row, .make-row h3, .exp-card, .proj-thumb, .wire-frame, .hof-card')){
     cursor.classList.remove('hover');
   }
 });
@@ -1700,6 +1703,22 @@ const projects = [
     previewImage: "assets/hooklens/live-events.png", previewAlt: "HookLens live webhook feed and request inspector",
     tags: ["node:http","SSE","Vanilla JS","20 tests"], caseUrl: "case-studies/hooklens.html", projectUrl: "https://zero-dependency-hooklens.vercel.app", codeUrl: "https://github.com/ayushi-stacks/zero-dependency---hooklens", accent: "#b27b10",
     tilt: "-1.75deg", wire: [ {t:"nav"}, {t:"table"}, {t:"article"}, {t:"footer"} ]
+  },
+  {
+    cat: "AI + MEMORY · PARTNER BUILD", name: "Mnemo",
+    tagline: "Docs that remember where you got stuck.",
+    desc: "A docs assistant for developers connecting an app to Neon. It answers from Neon’s own docs, remembers your stack and what you already tried, and follows each problem until it is solved.",
+    previewImage: "assets/mnemo/workspace.webp", previewAlt: "Mnemo welcoming a developer back to the problem they were last stuck on",
+    tags: ["Next.js","FastAPI","Claude","Geniffy memory"], caseUrl: "case-studies/mnemo.html", projectUrl: "https://mnemo-nine-psi.vercel.app", codeUrl: "https://github.com/ayushi-stacks/mnemo", accent: "#6f8f12",
+    tilt: "1.5deg", wire: [ {t:"sidebar"}, {t:"chart-row"}, {t:"table"}, {t:"footer"} ]
+  },
+  {
+    cat: "AI AGENT · SOLO BUILD, IN PROGRESS", name: "Cited",
+    tagline: "Cite it or drop it.",
+    desc: "An agent that checks resume claims against a public GitHub repo. Every verdict needs a file and a line, and code checks each citation before it counts.",
+    previewImage: "assets/cited/home.webp", previewAlt: "Cited landing page with sample verdict cards around the words Cite it or drop it",
+    tags: ["Python","Claude API","Ollama","pytest"], caseUrl: "case-studies/cited.html", projectUrl: "https://cited-ayushi.vercel.app", codeUrl: "https://github.com/ayushi-stacks/cited", accent: "#7c5ce0",
+    tilt: "-1.25deg", wire: [ {t:"nav"}, {t:"stat-cards"}, {t:"list"}, {t:"footer"} ]
   }
 ];
 
@@ -1823,6 +1842,9 @@ function renderProjectState(){
 function setProject(i){
   projIndex = (i + projects.length) % projects.length;
   renderProjectState();
+  // Nine thumbnails don't always fit: slide the strip (never the page) to the active one.
+  const t = projThumbs.children[projIndex];
+  projThumbs.scrollTo({left:t.offsetLeft - projThumbs.offsetLeft - (projThumbs.clientWidth - t.offsetWidth)/2, behavior:'smooth'});
 }
 document.getElementById('projPrev').addEventListener('click', ()=> setProject(projIndex-1));
 document.getElementById('projNext').addEventListener('click', ()=> setProject(projIndex+1));
@@ -1831,6 +1853,36 @@ projThumbs.addEventListener('click', e=>{
   if(t) setProject(Number(t.dataset.index));
 });
 renderProjectState();
+
+/* "Bring me a rough idea": one frame changes shape as each service is read. */
+{
+  const stage = document.getElementById('makeStage');
+  const rows = [...document.querySelectorAll('.make-row')];
+  const layers = [...stage.querySelector('.make-frame').children];
+  const cap = document.getElementById('makeCap');
+  const phone = matchMedia('(max-width:900px)');
+  const names = ['ResQ, on the web','Haemologix, for donors','CivicLens, screen by screen','a concert poster','Aloe Aura, a brand board','Haemologix, for hospitals'];
+  let shown = -1, visible = false, queued = false;
+  function show(n){
+    if(n === shown) return;
+    shown = n;
+    if(n < 0) delete stage.dataset.at; else stage.dataset.at = n;
+    layers.forEach((el,k)=>el.classList.toggle('on', k === n + 1));
+    rows.forEach((el,k)=>el.classList.toggle('on', k === n));
+    cap.textContent = n < 0 ? 'your rough idea' : names[n];
+  }
+  function read(){
+    queued = false;
+    const line = innerHeight * (phone.matches ? .74 : .6);
+    let n = -1;
+    rows.forEach((row,k)=>{ if(row.getBoundingClientRect().top < line) n = k; });
+    show(n);
+  }
+  const ask = ()=>{ if(visible && !queued){ queued = true; requestAnimationFrame(read); } };
+  new IntersectionObserver(([en])=>{ visible = en.isIntersecting; ask(); }).observe(document.getElementById('make'));
+  addEventListener('scroll', ask, {passive:true});
+  addEventListener('resize', ask);
+}
 
 /* Achievement cards stay on one rotating 3D ring. Hover pause is desktop-only;
    touch layouts never freeze on an invisible card between positions. */

@@ -15,142 +15,392 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--paper:#fbecef;--paper-2:#fff7f5;--ink:#2d1d22;--soft:#68545a;--muted:#9b8088;--rose:#b94e6a;--line:rgba(45,29,34,.17);--dark:#302127;--ease:cubic-bezier(.65,0,.35,1)}
+:root{--bg-1:#f9dde6;--bg-2:#fbe9ee;--bg-3:#f3c9d6;--ink:#2b1b1f;--ink-soft:#5c464a;--ink-faint:#8a7175;--rose:#c96b83;--rose-deep:#b04f6a;--plum:#2a181e;--blood:#9B2226;--line:rgba(43,27,31,.14);--ease:cubic-bezier(.65,0,.35,1);--pad:64px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.11;background-image:radial-gradient(rgba(45,29,34,.25) .45px,transparent .45px);background-size:5px 5px;mix-blend-mode:multiply}
-a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%}figure{margin:0}button{font:inherit}
-.nav{position:fixed;z-index:40;top:20px;left:3vw;right:3vw;display:flex;justify-content:space-between;align-items:center;padding:15px 22px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,248,248,.78);backdrop-filter:blur(18px);box-shadow:0 12px 35px rgba(72,31,43,.07)}
-.brand{font:500 19px/1 'Playfair Display',serif}.brand i{color:var(--rose)}.back{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}.back::before{content:"\2190";margin-right:10px}
-.story{width:min(1420px,100%);margin:auto;padding:0 5vw}.serif{font-family:'Playfair Display',serif}.script{font-family:'Caveat',cursive}
-.intro{min-height:100svh;padding:150px 0 95px;display:grid;grid-template-columns:.92fr 1.08fr;gap:7vw;align-items:center}
-.kicker{margin:0 0 28px;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
-.intro h1{margin:0 0 38px;font:500 clamp(62px,8vw,118px)/.86 'Playfair Display',serif;letter-spacing:-.055em}.intro h1 em{display:block;color:var(--rose);font-weight:400}
-.intro-copy>p:not(.kicker){max-width:600px;margin:0 0 18px;color:var(--soft);font-size:15px;line-height:1.78}.intro-copy strong{color:var(--ink);font-weight:500}.intro-note{display:inline-block;margin-top:20px;color:var(--rose);font-size:24px;transform:rotate(-2deg)}
-.intro-images{position:relative;min-height:625px}.photo{position:absolute;overflow:hidden;width:46%;height:535px;background:#ead4da;box-shadow:0 22px 45px rgba(70,32,43,.1)}.intro-images .photo:first-child{left:1%;top:72px;z-index:1;border-radius:185px 185px 24px 24px;transform:rotate(-2.5deg)}.intro-images .photo:nth-child(2){right:1%;top:8px;z-index:2;border:7px solid rgba(255,247,245,.82);border-radius:24px;transform:rotate(3deg)}.intro-images img{object-fit:cover}.intro-images .photo:first-child img{object-position:center 39%}.intro-images .photo:nth-child(2) img{object-position:center 42%}.intro-badge{position:absolute;left:50%;top:14%;z-index:4;display:grid;place-items:center;width:88px;aspect-ratio:1;padding:13px;border:1px solid rgba(45,29,34,.16);border-radius:50%;background:var(--paper-2);box-shadow:0 15px 34px rgba(70,32,43,.14);color:var(--rose);text-align:center;font:600 16px/1.03 'Caveat',cursive;transform:translate(-50%,-50%) rotate(-8deg)}.intro-badge::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(185,78,106,.35);border-radius:50%}
-.essay{position:relative}.story-beat{padding:112px 0;border-top:1px solid var(--line)}
-.beat-head{display:grid;grid-template-columns:minmax(0,650px) minmax(320px,500px);gap:28px;justify-content:start;align-items:end;margin-bottom:52px}.beat-label{margin:0 0 18px;color:var(--rose);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}.beat-head h2{margin:0;font:500 clamp(47px,6vw,86px)/.96 'Playfair Display',serif;letter-spacing:-.045em}.beat-head h2 em{color:var(--rose);font-weight:400}.beat-lead{max-width:500px;margin:0;color:var(--soft);font-size:15px;line-height:1.78}
-.prose{max-width:980px;color:var(--soft);font-size:16px;line-height:1.88}.prose p{margin:0 0 19px}.prose strong{color:var(--ink);font-weight:500}.prose.two-col{max-width:none;columns:2;column-gap:clamp(38px,4.5vw,70px)}.prose.two-col p{break-inside:avoid}
-.pullquote{max-width:1050px;margin:74px auto 10px;padding:0;text-align:center;font:400 clamp(34px,5vw,70px)/1.1 'Playfair Display',serif;letter-spacing:-.025em}.pullquote em{color:var(--rose)}
-.education-path-shell{margin:72px calc(50% - 50vw) 12px;padding:6px max(5vw,calc((100vw - 1420px)/2 + 5vw)) 20px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(185,78,106,.35) transparent}.education-journey{display:grid;grid-template-columns:minmax(260px,1fr) 76px minmax(260px,1fr) 76px minmax(260px,1fr);align-items:start;min-width:980px}.edu-stop{position:relative;display:grid;justify-items:center;scroll-snap-align:center}.edu-node{position:relative;z-index:2;display:grid;place-items:center;width:66px;height:66px;margin-bottom:20px;border:1px solid rgba(45,29,34,.17);border-radius:50%;background:var(--paper-2);box-shadow:0 10px 26px rgba(70,32,43,.09);color:var(--rose);font:500 18px/1 'Playfair Display',serif}.edu-connector{position:relative;height:38px;margin-top:32px;border-top:2px dashed rgba(185,78,106,.38);border-radius:50%}.edu-connector::after{content:"\203A";position:absolute;right:-2px;top:-16px;color:var(--rose);font-size:23px}.edu-connector.down{transform:scaleY(-1)}.edu-connector.down::after{transform:scaleY(-1)}.edu-moment{width:100%;min-height:305px;padding:25px 25px 23px;border:1px solid var(--line);border-radius:23px;background:rgba(255,247,245,.68);box-shadow:0 14px 32px rgba(70,32,43,.06)}.edu-moment .year{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}.edu-moment h3{margin:16px 0 8px;font:500 clamp(25px,2.5vw,36px)/1.06 'Playfair Display',serif}.edu-place{margin:0 0 19px;color:var(--rose);font-size:13px;line-height:1.45}.edu-detail{min-height:44px;margin:0;color:var(--soft);font-size:12px;line-height:1.55}.edu-result{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-top:26px;padding-top:17px;border-top:1px solid var(--line)}.edu-result span{color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase}.edu-result strong{font:500 21px/1 'Playfair Display',serif}.path-hint{display:none;margin:9px 0 0;color:var(--muted);font-size:9px;letter-spacing:.13em;text-transform:uppercase}
-.campus-map{margin-top:62px;padding:36px;border:1px solid var(--line);border-radius:30px;background:rgba(255,247,245,.47)}.campus-role{display:flex;justify-content:space-between;align-items:end;gap:30px;padding-bottom:28px;border-bottom:1px solid var(--line)}.campus-role span{display:block;margin-bottom:8px;color:var(--rose);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}.campus-role strong{font:500 clamp(29px,3.5vw,48px)/1 'Playfair Display',serif}.campus-role p{max-width:460px;margin:0;color:var(--soft);font-size:13px;line-height:1.65}.campus-flow-shell{overflow-x:auto;scrollbar-width:none}.campus-flow{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:26px;min-width:850px;padding:38px 0 32px}.campus-step{position:relative}.campus-step:not(:last-child)::after{content:"\2192";position:absolute;right:-21px;top:19px;color:var(--rose)}.campus-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:22px;border:1px solid rgba(185,78,106,.28);border-radius:50%;background:var(--paper-2);color:var(--rose);font:600 11px/1 'Inter',sans-serif}.campus-step b{display:block;margin-bottom:7px;font:500 18px/1.2 'Playfair Display',serif}.campus-step small{display:block;color:var(--muted);font-size:11px;line-height:1.55}.campus-pressure{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line)}.campus-pressure span{padding:9px 13px;border:1px solid var(--line);border-radius:999px;color:var(--soft);font-size:10px}.campus-pressure i{color:var(--rose);font-style:normal}.campus-pressure b{margin-left:auto;font:500 20px/1.2 'Playfair Display',serif}.campus-note{max-width:900px;margin:36px 0 0;color:var(--soft);font-size:15px;line-height:1.78}
-.design-showcase{width:min(940px,100%);margin:64px auto 0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#f7e9eb;box-shadow:0 18px 45px rgba(70,32,43,.08)}.design-viewport{overflow:hidden;background:#111}.design-track{display:flex;transition:transform .7s var(--ease)}.design-slide{min-width:100%;aspect-ratio:16/9;background:#111}.design-slide img{object-fit:contain}.design-controls{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-top:1px solid var(--line);background:rgba(255,247,245,.88)}.design-count{font:500 15px/1 'Playfair Display',serif}.arrow-group{display:flex;gap:9px}.arrow{width:42px;height:42px;border:1px solid var(--ink);border-radius:50%;background:transparent;cursor:pointer;transition:.25s var(--ease)}.arrow:hover,.arrow:focus-visible{background:var(--ink);color:var(--paper)}
-.hackathon-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:330px 310px;gap:18px;margin-top:68px}.hack-photo{overflow:hidden;border-radius:18px;background:#e4d0d6}.hack-photo img{object-fit:cover}.hack-photo:nth-child(1){grid-column:1/8;grid-row:1}.hack-photo:nth-child(1) img{object-position:center}.hack-photo:nth-child(2){grid-column:8/13;grid-row:1}.hack-photo:nth-child(2) img{object-position:38% center}.hack-photo:nth-child(3){grid-column:1/6;grid-row:2}.hack-photo:nth-child(3) img{object-position:58% center}.hack-photo:nth-child(4){grid-column:6/13;grid-row:2}.hack-photo:nth-child(4) img{object-position:center 45%}
-.research-thread{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(38px,4vw,64px);align-items:start}.question-stack{position:sticky;top:130px}.question-stack span{display:block;font:500 clamp(36px,5vw,70px)/1.05 'Playfair Display',serif}.question-stack span:nth-child(2){margin-left:12%;color:var(--rose);font-style:italic}.question-stack span:nth-child(3){margin-left:24%}.research-copy{color:var(--soft);font-size:16px;line-height:1.88}.research-copy p{margin:0 0 20px}
-.haemologix-line{margin:105px 0 0;padding:68px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(38px,4vw,64px)}.haemologix-line h3{margin:0;font:500 clamp(49px,7vw,100px)/.9 'Playfair Display',serif;letter-spacing:-.05em;color:#a12435}.haemologix-copy p{margin:0 0 18px;color:var(--soft);font-size:15px;line-height:1.8}.haemologix-copy a{display:inline-block;margin-top:8px;padding-bottom:5px;border-bottom:1px dotted currentColor;color:#9e2432;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
-.outside-intro{max-width:1020px}.outside-intro p{margin:0 0 20px;color:var(--soft);font-size:17px;line-height:1.85}.scrap-chapter{margin-top:96px}.scrap-title{display:flex;align-items:baseline;gap:20px;margin-bottom:34px}.scrap-title h3{margin:0;font:500 clamp(48px,7vw,92px)/.9 'Playfair Display',serif}.scrap-title p{max-width:560px;margin:0;color:var(--soft);font-size:14px;line-height:1.7}
-.scrap-grid{display:grid;gap:14px}.scrap-photo{overflow:hidden;border:9px solid rgba(255,255,255,.72);background:#ead7dc;box-shadow:0 12px 28px rgba(70,32,43,.08)}.scrap-photo img{object-fit:cover}
-.art-scrap{height:760px;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(6,1fr);gap:10px;padding:10px;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:rgba(255,247,245,.62)}.art-scrap .scrap-photo{border-width:6px;box-shadow:none}.art-scrap .p1{grid-column:1/6;grid-row:1/3}.art-scrap .p1 img{object-position:center 52%}.art-scrap .p2{grid-column:6/9;grid-row:1/3}.art-scrap .p3{grid-column:9/13;grid-row:1/3}.art-scrap .p4{grid-column:4/9;grid-row:3/7}.art-scrap .p4 img{object-position:center 62%}.art-scrap .p5{grid-column:1/4;grid-row:3/7;background:#f4e7e9}.art-scrap .p5::before{content:none}.art-scrap .p5 img{object-fit:cover;object-position:center 34%;transform:scale(1.04);transform-origin:center 34%}.art-scrap .p6{grid-column:9/13;grid-row:3/7}.art-scrap .p6 img{object-position:center top}
-.dance-scrap{position:relative;display:block;height:720px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 18% 26%,rgba(185,78,106,.15),transparent 28%),radial-gradient(circle at 80% 72%,rgba(235,174,192,.3),transparent 30%),rgba(255,247,245,.48)}.dance-scrap::before{content:"movement / memory / discipline";position:absolute;left:34px;bottom:27px;color:var(--rose);font:600 9px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase}.dance-scrap::after{content:"";position:absolute;right:8%;top:18px;width:110px;height:24px;background:rgba(237,205,178,.72);transform:rotate(6deg);box-shadow:0 1px 0 rgba(45,29,34,.08)}.dance-scrap .scrap-photo{position:absolute;height:auto;border-width:8px;box-shadow:0 18px 38px rgba(70,32,43,.15)}.dance-scrap .scrap-photo img{object-position:center top}.dance-scrap .p1{left:3%;top:52px;width:31%;height:610px;border-radius:170px 170px 18px 18px;transform:rotate(-3deg)}.dance-scrap .p2{left:30%;top:26px;width:29%;height:550px;transform:rotate(3.5deg)}.dance-scrap .p3{left:56%;top:82px;width:28%;height:580px;border-radius:18px 150px 18px 18px;transform:rotate(-2.5deg)}.dance-scrap .p4{right:2.5%;top:34px;width:23%;height:410px;transform:rotate(4deg)}.dance-scrap .p4 img{object-position:70% center}
-.fashion-scrap{grid-template-columns:.8fr 1.1fr .8fr;grid-template-rows:600px}.fashion-scrap .scrap-photo img{object-fit:contain;background:white}.fashion-scrap .p2 img{object-fit:cover;object-position:center 18%}
-.common-thread{display:grid;grid-template-columns:1fr 1fr;gap:clamp(38px,4vw,64px);align-items:start}.common-thread h2{margin:0;font:500 clamp(52px,7vw,100px)/.91 'Playfair Display',serif;letter-spacing:-.05em}.common-thread h2 em{color:var(--rose);font-weight:400}.identity-list{display:flex;flex-wrap:wrap;gap:9px;margin:40px 0}.identity-list span{padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.45);font:500 15px/1 'Playfair Display',serif}.closing-copy{color:var(--soft);font-size:16px;line-height:1.86}.closing-copy p{margin:0 0 20px}.last-line{margin:68px 0 20px;text-align:center;font:400 clamp(38px,5.8vw,82px)/1.05 'Playfair Display',serif}.last-line em{color:var(--rose)}.button{display:flex;width:max-content;margin:36px auto 0;padding:15px 24px;border:1px solid var(--ink);border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:.3s}.button:hover{background:var(--ink);color:var(--paper)}
-.footer{display:flex;justify-content:space-between;gap:30px;padding:28px 5vw;border-top:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}.reveal.in{opacity:1;transform:none}
-@media(max-width:980px){.intro{grid-template-columns:1fr;padding-top:135px}.intro-images{width:min(760px,100%);margin:auto}.beat-head,.research-thread,.haemologix-line,.common-thread{grid-template-columns:1fr}.beat-head{gap:26px}.question-stack{position:relative;top:auto;margin-bottom:36px}.prose.two-col{columns:1}.campus-role{align-items:start}.fashion-scrap{grid-template-rows:520px}}
-@media(max-width:700px){.nav{top:11px;left:11px;right:11px;padding:13px 16px}.story{padding:0 20px}.intro{padding:112px 0 74px;gap:48px}.intro h1{font-size:clamp(57px,18vw,76px)}.intro-images{width:100%;min-height:440px}.intro-images .photo{width:46%;height:365px}.intro-images .photo:first-child{left:1%;top:62px;border-radius:125px 125px 16px 16px}.intro-images .photo:nth-child(2){right:1%;top:7px;border-width:4px;border-radius:16px}.intro-badge{left:50%;top:14%;width:70px;padding:9px;font-size:13px}.intro-badge::before{inset:5px}.story-beat{padding:78px 0}.beat-head{gap:22px;margin-bottom:38px}.beat-head h2{font-size:clamp(43px,13vw,64px)}.education-path-shell{margin-top:48px;padding-bottom:14px;scroll-snap-type:x proximity}.education-journey{grid-template-columns:245px 54px 245px 54px 245px;min-width:843px}.edu-connector{margin-top:31px}.edu-moment{min-height:300px;padding:22px}.path-hint{display:block}.campus-map{margin-top:42px;padding:25px 20px;border-radius:22px}.campus-role{display:block}.campus-role p{margin-top:18px}.campus-flow{padding:30px 0 25px}.campus-pressure{gap:7px}.campus-pressure b{width:100%;margin:10px 0 0}.campus-note{margin-top:26px}.design-showcase{margin-top:44px;border-radius:14px}.design-controls{padding:11px 13px}.arrow{width:38px;height:38px}.hackathon-grid{display:grid;grid-template-columns:1fr;grid-template-rows:none;margin-top:48px;gap:12px}.hack-photo:nth-child(n){grid-column:auto;grid-row:auto;height:260px}.hack-photo:nth-child(1){height:220px}.hack-photo:nth-child(2){height:270px}.hack-photo:nth-child(3){height:270px}.hack-photo:nth-child(4){height:240px}.research-thread{gap:22px}.haemologix-line{margin-top:74px;padding:48px 0}.scrap-chapter{margin-top:72px}.scrap-title{display:block}.scrap-title h3{margin-bottom:18px}.scrap-grid{gap:8px}.scrap-photo{border-width:5px}.art-scrap{grid-template-columns:1fr 1fr;grid-template-rows:300px 210px 260px 190px}.art-scrap .p1{grid-column:1/3;grid-row:1}.art-scrap .p2{grid-column:1;grid-row:2}.art-scrap .p3{grid-column:2;grid-row:2/4}.art-scrap .p4{grid-column:1;grid-row:3/5}.art-scrap .p5{grid-column:2;grid-row:4}.art-scrap .p6{grid-column:1/3;grid-row:5;height:190px}.dance-scrap{grid-template-columns:1fr 1fr;grid-template-rows:390px 390px}.fashion-scrap{grid-template-columns:1fr 1fr;grid-template-rows:430px 500px}.fashion-scrap .p3{grid-column:1/3;height:430px}.footer{flex-direction:column}.pullquote{margin-top:52px}.last-line{margin-top:50px}}
-@media(max-width:700px){.art-scrap{height:740px;grid-template-columns:1fr 1fr;grid-template-rows:190px 165px 175px 175px;gap:7px;padding:7px}.art-scrap .p1{grid-column:1/3;grid-row:1}.art-scrap .p2{grid-column:1;grid-row:2}.art-scrap .p3{grid-column:2;grid-row:2}.art-scrap .p5{grid-column:1;grid-row:3/5}.art-scrap .p4{grid-column:2;grid-row:3}.art-scrap .p6{grid-column:2;grid-row:4;height:auto}.art-scrap .p5 img{transform:none}.dance-scrap{height:670px}.dance-scrap::before{left:18px;bottom:17px;font-size:7px}.dance-scrap::after{right:4%;width:72px;height:17px}.dance-scrap .p1{left:2%;top:56px;width:47%;height:500px}.dance-scrap .p2{left:43%;top:23px;width:45%;height:405px}.dance-scrap .p3{left:23%;top:340px;width:43%;height:290px;border-radius:14px 90px 14px 14px}.dance-scrap .p4{right:2%;top:385px;width:37%;height:235px}.dance-scrap .p4 img{object-position:70% 35%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.design-track{transition:none}}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--bg-2);color:var(--ink);font-family:'Inter',sans-serif}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}figure{margin:0}button{font:inherit;color:inherit}
+.serif,h1,h2,h3{font-family:'Playfair Display',serif}.script{font-family:'Caveat',cursive}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:2px solid var(--rose-deep);outline-offset:4px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.eyebrow .num{color:var(--ink-faint)}.eyebrow .arrow-line{flex:0 0 46px;height:1px;background:var(--line)}
+.btn{display:inline-flex;align-items:center;padding:14px 26px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:transform .4s var(--ease),background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+.btn:hover{background:var(--ink);color:var(--bg-2);border-color:var(--ink);transform:translateY(-3px)}.btn.solid{background:var(--ink);color:var(--bg-2)}.btn.solid:hover{background:var(--rose-deep);border-color:var(--rose-deep)}
+.js .reveal-el{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0)*90ms)}.js .reveal-el.in{opacity:1;transform:none}
+h2{margin:26px 0 20px;font-size:clamp(38px,5.2vw,72px);font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}h2 i{color:var(--rose-deep);font-weight:500}
+p{margin:0 0 16px;max-width:54ch;color:var(--ink-soft);font-size:16px;line-height:1.72}
+
+#cursor{position:fixed;top:0;left:0;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,rgba(201,107,131,.55),rgba(201,107,131,0) 70%);filter:blur(2px);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease);mix-blend-mode:multiply;display:none}
+#cursor.hover{width:52px;height:52px}
+@media (hover:hover) and (pointer:fine){.js,.js a,.js button{cursor:none}.js #cursor{display:block}}
+
+.site-nav{position:fixed;top:20px;left:50%;z-index:85;transform:translateX(-50%)}
+.site-nav-links{display:flex;gap:2px;padding:5px;border:1px solid rgba(43,27,31,.1);border-radius:999px;background:rgba(255,247,249,.88);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(96,44,60,.09)}
+.site-nav-links a{padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:500;color:var(--ink-soft);white-space:nowrap;transition:background .25s,color .25s}
+.site-nav-links a:hover,.site-nav-links a[aria-current]{background:var(--ink);color:var(--bg-2)}.site-nav-toggle{display:none}
+
+.flow{position:relative;overflow-x:clip}
+#thread{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+#thread path{fill:none;stroke:var(--rose);stroke-width:2.5;stroke-linecap:round}#thread .ghost{stroke:var(--rose);stroke-width:1.2;stroke-dasharray:2 9;opacity:.4}
+#thread circle{fill:var(--rose-deep)}
+.t{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:0;height:0}.t.s{display:none}
+.ch{position:relative;padding:150px var(--pad) 120px;max-width:1500px;margin:0 auto}.ch>*:not(.t){position:relative;z-index:1}
+
+/* opening */
+.hello{position:relative;min-height:100svh;padding:44px var(--pad) 90px;background:linear-gradient(135deg,var(--bg-1),var(--bg-2) 60%,var(--bg-3));overflow:clip}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float1 18s ease-in-out infinite}.b1{width:420px;height:420px;background:#f0aac0;top:-100px;right:8%}.b2{width:340px;height:340px;background:#f7c3d2;bottom:-60px;left:24%;animation-duration:22s}.b3{width:280px;height:280px;background:#e8809f;top:34%;right:-3%;animation-duration:26s;animation-direction:reverse}
+@keyframes float1{50%{transform:translate(-40px,30px)}}
+.open-in{position:relative;z-index:1;max-width:1372px;margin:auto}
+.open-top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.22em;color:var(--ink-soft)}.open-top a{font:500 19px/1 'Playfair Display',serif;letter-spacing:0;color:var(--ink)}
+.hello h1{margin:clamp(52px,9vh,92px) 0 0;font-weight:600;line-height:1}
+.hello h1 small{display:block;font-size:clamp(26px,3.2vw,46px);font-weight:600}
+.still{display:block;margin-top:10px;font-size:clamp(66px,16.2vw,262px);font-style:italic;font-weight:500;letter-spacing:-.06em;line-height:.98;white-space:nowrap}
+.still span{display:inline-block;transform-origin:50% 90%;animation:sway 5.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.71s)}.still .sp{width:.2em}
+.still span:nth-child(even){color:var(--rose-deep)}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-.055em) rotate(-2.4deg)}65%{transform:translateY(.035em) rotate(2deg)}}
+.open-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:5vw;margin-top:34px}
+.swap{white-space:nowrap;margin:6px 0 30px;font:500 clamp(18px,2.4vw,36px)/1.32 'Playfair Display',serif;color:var(--ink)}.swap b{display:inline-block;color:var(--rose-deep);font-style:italic;font-weight:500;transition:opacity .35s,transform .35s var(--ease)}.swap b.out{opacity:0;transform:translateY(-10px)}
+.hello{display:flex;flex-direction:column}.open-in{flex:1;width:100%;display:flex;flex-direction:column}.open-grid{flex:1}
+.open-pics{position:relative;align-self:end;height:clamp(330px,41vw,640px);margin-bottom:-90px}
+.open-pics::before{content:"";position:absolute;left:5%;bottom:0;width:70%;aspect-ratio:2/1.06;border-radius:999px 999px 0 0;background:linear-gradient(160deg,#e58fa8,#f0b6c6 75%)}
+.cut{position:absolute;left:-7%;bottom:0;width:77%;z-index:2;filter:drop-shadow(0 10px 16px rgba(70,32,43,.24))}.cut img{width:100%;height:auto}
+.rest :not(.cut img){animation-play-state:paused!important}.js .cut img{animation:rise 1.1s .15s var(--ease) both}@keyframes rise{from{transform:translateY(34%)}}
+.snap{position:absolute;right:0;top:-21%;width:46%;padding:11px 11px 0;background:#fffafb;box-shadow:0 22px 44px rgba(70,32,43,.22);rotate:4deg;z-index:1}.snap img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.snap::before{content:"";position:absolute;left:50%;top:-14px;width:104px;height:27px;margin-left:-52px;background:rgba(243,190,170,.8);transform:rotate(-5deg);z-index:1}
+.snap .script{display:block;padding:9px 4px 13px;text-align:center;white-space:nowrap;font-size:clamp(12px,1.55vw,24px);line-height:1;color:var(--rose-deep)}
+
+.strip{position:relative;z-index:2;overflow:hidden;padding:20px 0;border-block:1px solid var(--line);background:var(--bg-2)}
+.marquee{display:flex;width:max-content;animation:roll 30s linear infinite}.marquee span{padding:0 26px;font:italic 500 25px/1 'Playfair Display',serif;white-space:nowrap}.marquee span::after{content:"✦";margin-left:52px;color:var(--rose);font:normal 12px/1 'Inter',sans-serif;vertical-align:middle}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* 01 the path is the thread */
+.path{list-style:none;margin:70px 0 0;padding:0}
+.stop{position:relative;min-height:235px}.stop .dot{position:absolute;left:calc(var(--x)*1%);top:26px;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--bg-2);border:3px solid var(--rose-deep);z-index:2}
+.stop>div{width:min(440px,calc(var(--x)*1% - 44px));margin-left:calc(var(--x)*1% + 44px)}.stop.l>div{margin-left:auto;margin-right:calc(100% - var(--x)*1% + 44px);text-align:right}.stop.l p{margin-left:auto}
+.stop time,.stop .when{font-size:13px;color:var(--rose-deep);font-weight:500}.stop h3{margin:4px 0 6px;font-size:clamp(25px,2.5vw,35px);font-weight:600;line-height:1.14}.stop p{margin:0;font-size:15px}
+.stop strong{display:block;font:italic 500 clamp(40px,4.6vw,66px)/1.1 'Playfair Display',serif;color:var(--rose-deep)}
+.stop.off{min-height:330px}.stop.off .dot{border-style:dashed}.stop.off h3{font-weight:500;font-style:italic;color:var(--ink-soft)}
+.lit{max-width:17ch;margin:90px auto 0;text-align:center;font:500 clamp(38px,6.2vw,92px)/1.1 'Playfair Display',serif;letter-spacing:-.025em;color:var(--ink);text-wrap:balance;max-width:20ch}.lit span{opacity:var(--o,1)}.lit em{color:var(--rose-deep)}
+
+/* 02 campus */
+.campus{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:6vw;align-items:start;margin-top:44px}
+.arch{position:relative}.arch figure{overflow:hidden;aspect-ratio:3/4.1;border-radius:400px 400px 28px 28px;box-shadow:0 26px 50px rgba(70,32,43,.16)}.arch img{width:100%;height:110%;object-fit:cover;object-position:50% 62%}
+.arch .script{display:block;margin:16px 0 0 8%;font-size:24px;line-height:1.05;color:var(--rose-deep);transform:rotate(-2deg)}
+.steps{list-style:none;margin:46px 0 0;padding:0}.steps li{margin-left:calc(var(--d)*6.5%);padding:13px 0}.steps b{display:block;font:500 clamp(24px,2.6vw,36px)/1.15 'Playfair Display',serif}.steps span{color:var(--ink-soft);font-size:15px;line-height:1.6}
+.sum{margin:100px 0 0;max-width:none;font:500 clamp(25px,3.5vw,52px)/1.32 'Playfair Display',serif;color:var(--ink);text-align:center;text-wrap:balance}.sum i{color:var(--rose);font-style:normal;padding:0 .12em}.sum em{display:block;color:var(--rose-deep)}
+
+/* 03 the wall moves sideways */
+.wall{position:relative;z-index:1;background:var(--bg-3)}
+.wall-in{position:sticky;top:0;height:100vh;min-height:600px;display:flex;flex-direction:column;justify-content:center;gap:2.4vh;overflow:hidden;padding-top:62px}
+.wall-head{display:flex;align-items:end;justify-content:space-between;gap:40px;padding:0 var(--pad);width:100%;max-width:1500px;margin:0 auto}.wall-head h2{margin:10px 0 0;font-size:clamp(32px,4.3vw,62px)}.wall-head p{max-width:40ch;margin:0;font-size:15px}
+.row{display:flex;gap:2.4vh;width:max-content;padding:0 var(--pad);will-change:transform}
+.work{position:relative;flex:none;height:31vh;min-height:190px;aspect-ratio:16/9;padding:0;border:0;border-radius:14px;overflow:hidden;background:#1b1014;box-shadow:0 14px 30px rgba(70,32,43,.2)}.work img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}.work span{position:absolute;left:12px;bottom:12px;padding:7px 13px;border-radius:99px;background:rgba(255,247,249,.94);font-size:13px;font-weight:500;opacity:0;transform:translateY(8px);transition:.3s var(--ease)}.work:hover img{transform:scale(1.045)}.work:hover span,.work:focus-visible span{opacity:1;transform:none}.work:focus-visible{outline-offset:-4px;outline-width:4px}
+.wall-end{margin:0;padding:0 var(--pad);max-width:none;text-align:right;font-size:27px;color:var(--rose-deep);line-height:1}
+
+/* 04 prints land on a pile */
+.pile{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw}
+.pile-text{position:sticky;top:96px;align-self:start}.pile-text h2{font-size:clamp(36px,4.3vw,60px);margin-bottom:26px}
+.verbs{list-style:none;margin:0;padding:0;font:500 clamp(21px,2vw,29px)/1.52 'Playfair Display',serif}.verbs li{color:var(--ink-faint);opacity:.5;transition:opacity .4s,color .4s,transform .5s var(--ease)}.verbs li.on{opacity:1;color:var(--ink)}.verbs li.now{color:var(--rose-deep);font-style:italic;transform:translateX(14px)}
+.print{position:sticky;top:calc(19vh + var(--n)*9px);margin-bottom:46vh;padding:12px 12px 0;background:#fffafb;border-radius:6px;box-shadow:0 20px 44px rgba(70,32,43,.2);transform:rotate(var(--r))}.print:last-child{margin-bottom:8vh}.print img{width:100%;aspect-ratio:3/2;object-fit:cover}.print figcaption{padding:9px 6px 12px;font:600 23px/1 'Caveat',cursive;color:var(--ink-soft)}
+
+/* 05 questions that keep growing */
+.q{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5vw;align-items:center;padding:20px 0}.q b{font:500 var(--s)/1 'Playfair Display',serif;letter-spacing:-.045em}.q:nth-child(even) b{color:var(--rose-deep);font-style:italic}.q p{margin:0}
+.qs{margin-top:30px}
+
+/* 06 haemologix */
+.haemo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6vw;align-items:center}.haemo h2{margin:18px 0 26px;font-size:clamp(50px,8.6vw,132px);letter-spacing:-.05em;color:var(--blood);}.haemo .lead{font:500 clamp(22px,2.2vw,31px)/1.4 'Playfair Display',serif;color:var(--ink)}
+.duo{position:relative;isolation:isolate}.duo::before{content:"";position:absolute;inset:-5% -7% -6% -6%;z-index:-1;background:linear-gradient(155deg,#e5a2b6,#f3cad5 58%,#eedfd7);animation:blob 9s ease-in-out infinite}.duo img{border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:50% 30%}
+@keyframes blob{0%,100%{border-radius:44% 56% 62% 38%/52% 44% 56% 48%}50%{border-radius:56% 44% 40% 60%/44% 58% 42% 56%}}
+.pull{display:inline-block;color:var(--blood);border-color:rgba(155,34,38,.3)}
+
+/* 07 off-screen */
+.desk{position:relative;height:clamp(640px,66vw,960px);margin-top:20px}.desk figure{position:absolute;overflow:hidden;border-radius:8px;box-shadow:0 20px 44px rgba(70,32,43,.2);transform:rotate(var(--r));transition:transform .6s var(--ease)}.desk figure:not(.plate):hover{transform:rotate(0) scale(1.03);z-index:6}.desk img{width:100%;height:100%;object-fit:cover}
+.desk .txt{position:absolute;left:0;top:0;width:36%}.name{margin:0 0 16px;font-size:clamp(70px,11vw,170px);line-height:.86;font-weight:500;font-style:italic;letter-spacing:-.05em}
+.plate{left:35%;top:22%;width:39%;aspect-ratio:1;border-radius:50%!important;z-index:3}.plate img{object-position:50% 50%;scale:1.13}
+.a1{left:0;top:49%;width:27%;height:49%;z-index:2}.a1 img{object-position:50% 68%!important}.a2{left:25%;top:65%;width:21%;height:35%;z-index:4}.a2 img{object-position:50% 62%}.a3{right:0;top:3%;width:25%;height:46%;z-index:2}.a4{right:4%;top:53%;width:23%;height:44%;z-index:4}.a4 img{object-position:50% 58%}
+
+.stage{position:relative;z-index:1;background:var(--plum);color:#fbe9ee;padding:140px 0 150px;overflow:clip}.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 60% at 34% 38%,rgba(214,50,74,.34),transparent),radial-gradient(ellipse 40% 60% at 76% 62%,rgba(150,70,170,.26),transparent)}
+.stage-in{position:relative;max-width:1500px;margin:auto;padding:0 var(--pad)}.stage p{color:#e2c6ce}.stage-top{display:grid;grid-template-columns:auto minmax(0,48ch);gap:5vw;align-items:end;justify-content:space-between}
+.orbit{position:relative;container-type:size;width:min(100%,70vw,104svh);aspect-ratio:1.12;margin:84px auto 0;--rx:34;--ry:35}
+.orbit::before,.orbit::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%}
+.orbit::before{width:calc(var(--rx)*2cqw);height:calc(var(--ry)*2cqh);border:1.5px dashed rgba(246,208,190,.42)}
+.orbit::after{width:74cqw;height:84cqh;background:radial-gradient(closest-side,rgba(255,190,150,.34),rgba(255,150,150,.12) 55%,transparent)}
+.orbit .med{position:absolute;left:50%;top:50%;width:33cqw;aspect-ratio:1;margin:-16.5cqw 0 0 -16.5cqw;border-radius:50%;overflow:hidden;border:5px solid #fffafb;box-shadow:0 18px 40px rgba(0,0,0,.38);z-index:1;transform:translate(calc(var(--c)*var(--rx)*1cqw),calc(var(--s)*var(--ry)*1cqh));will-change:transform}
+.orbit .med img{width:100%;height:100%;object-fit:cover;object-position:50% var(--oy,50%);scale:var(--z,1);transform-origin:var(--ox,50%) 40%}
+.orbit .duet{position:absolute;left:50%;top:50%;height:74cqh;aspect-ratio:670/1224;translate:-50% -55%;z-index:2;filter:drop-shadow(0 16px 20px rgba(0,0,0,.42))}.orbit .duet img{width:100%;height:100%}.orbit .front{z-index:3}
+
+.look{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.05fr) minmax(0,.82fr);align-items:center;margin-top:50px}.look>figure{position:relative;z-index:2;aspect-ratio:3/4.1;overflow:hidden;border-radius:30px;box-shadow:0 30px 60px rgba(70,32,43,.24)}.look>figure img{width:100%;height:112%;object-fit:cover}
+.clip img{height:auto}.clip{position:relative;padding:10px;border:0;background:#fff;box-shadow:0 18px 38px rgba(70,32,43,.17);transition:transform .6s var(--ease)}.clip::before{content:"";position:absolute;left:50%;top:-13px;width:100px;height:26px;margin-left:-50px;background:rgba(243,190,170,.75);transform:rotate(-3deg)}.clip.c1{transform:rotate(-5deg) translate(9%,-4%)}.clip.c2{transform:rotate(5deg) translate(-9%,7%)}.clip:hover{transform:rotate(0);z-index:4}.clip span{display:block;padding:10px 4px 4px;font:600 21px/1 'Caveat',cursive;color:var(--rose-deep)}
+
+/* 08 the thread splits */
+.end h2{font-size:clamp(46px,8.4vw,128px);letter-spacing:-.035em;max-width:11ch}
+.dirs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:9vw;align-items:center;margin-top:110px}.dirs h3{margin:0 0 20px;font-size:clamp(30px,3.6vw,52px);font-weight:600;line-height:1.14}.dirs h3 i{display:block;color:var(--rose-deep);font-weight:500}
+.dirs ul{list-style:none;margin:0;padding:0}.dirs li{position:relative;padding:15px 0 15px 26px;font:italic 500 clamp(24px,2.7vw,40px)/1.2 'Playfair Display',serif}.dirs li::before{content:"";position:absolute;left:0;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:var(--rose-deep)}
+.bye{margin-top:120px;text-align:center}.bye p{margin:0 auto 30px;max-width:26ch;font:500 clamp(25px,2.9vw,42px)/1.3 'Playfair Display',serif;color:var(--ink)}.bye div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:26px var(--pad);border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
+
+dialog{width:min(1240px,94vw);max-width:none;max-height:94vh;padding:0;border:0;border-radius:18px;background:#fff7f9;overflow:auto;box-shadow:0 40px 90px rgba(30,12,18,.4)}dialog::backdrop{background:rgba(43,24,30,.72)}dialog img{width:100%;max-height:calc(94vh - 72px);object-fit:contain;background:#1b1014}.dlg{display:flex;align-items:center;gap:8px;padding:12px 16px}.dlg span{margin-right:auto;font:500 19px/1.2 'Playfair Display',serif}.dlg button{min-width:46px;height:46px;padding:0 15px;border:1px solid var(--line);border-radius:99px;background:none}.dlg button:hover{background:var(--ink);color:#fff}
+
+@media(max-height:840px) and (min-width:701px){.pile-text{top:84px}.pile-text h2{font-size:42px;margin:16px 0 14px}.verbs{font-size:22px;line-height:1.44}}
+@media(max-width:1100px){:root{--pad:32px}.t[data-loop],.t.s{left:calc(var(--mx)*1%)}.t.s{display:block;top:auto}.dirs{grid-template-columns:1fr;gap:40px;margin-top:104px}.dirs ul{padding-left:44px}.path{margin-top:100px}.ch{padding-block:110px 90px}
+ .site-nav{left:auto;right:20px;transform:none}.site-nav-toggle{display:block;height:42px;padding:0 20px;border:1px solid rgba(43,27,31,.13);border-radius:99px;background:rgba(255,247,249,.92);box-shadow:0 8px 24px rgba(96,44,60,.09);font-size:13px;font-weight:600;margin-left:auto}.site-nav-links{display:none;position:absolute;top:50px;right:0;flex-direction:column;min-width:190px;padding:8px;border-radius:20px;background:#fff7f9}.site-nav.open .site-nav-links{display:flex}.site-nav-links a{padding:12px 16px;font-size:15px}.open-top span{margin-right:98px}
+ .stage-top{grid-template-columns:1fr;gap:20px}.wall-head p{display:none}}
+@media(max-width:700px){:root{--pad:20px}.ch{padding-block:92px 76px}.t{left:calc(var(--mx)*1%);top:calc(var(--my,var(--y))*1%)}.t.s{display:block;top:auto}
+ .hello{padding-top:26px;padding-bottom:56px}.open-top{font-size:11px;letter-spacing:.12em}.hello h1{margin-top:62px}.still{font-size:19.5vw;margin-top:6px}.open-grid{grid-template-columns:minmax(0,1fr);gap:26px}.open-pics{width:100%;max-width:480px;justify-self:center;height:auto;aspect-ratio:1/1.545;margin-bottom:-56px}
+ .snap{left:0;right:auto;top:0;width:94%;padding:8px 8px 0;rotate:-3deg}.snap img{aspect-ratio:5/6;object-position:50% 100%}.snap::before{left:34%}
+ .snap .script{padding:9px 0 13px 4px;text-align:left;font-size:min(5.4vw,25px)}.snap .script span{display:none}
+ .cut{left:auto;right:-6%;width:88%}.open-pics::before{left:auto;right:-6%;width:84%}
+ .swap{font-size:min(25px,5.1vw)} .path{margin-top:92px}.stop,.stop.l{min-height:0;padding-bottom:58px}.stop .dot{left:8px;top:14px}.stop.off .dot{left:22px}.stop>div,.stop.l>div{width:auto;margin:0 0 0 46px;text-align:left}.stop.l p{margin-left:0}.lit{margin-top:40px}
+ .campus,.pile,.haemo,.dirs{grid-template-columns:1fr;gap:40px}.arch{width:82%}.steps li{margin-left:calc(var(--d)*3.5%)}.sum{margin-top:64px;text-align:left}
+ .wall{padding:84px 0 70px}.wall-in{position:static;height:auto;min-height:0;padding:0;gap:14px}.wall-head{margin-bottom:12px}.rows{display:grid;gap:14px}.row{width:auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px;scrollbar-width:none;transform:none!important}.work{width:78vw;height:auto;min-height:0;scroll-snap-align:start}.work span{opacity:1;transform:none;font-size:13px}.wall-end{text-align:left;margin-top:10px}
+ .pile-text{position:static}.print{top:calc(92px + var(--n)*9px);margin-bottom:34vh}.print:last-child{margin-bottom:0}.verbs li{opacity:1;color:var(--ink)}.verbs li.now{color:var(--ink);font-style:normal;transform:none}
+ .q{grid-template-columns:1fr;gap:12px;padding:22px 0}.q b{font-size:clamp(50px,calc(var(--s)*1.1),84px)}
+ .duo{width:78%;margin:auto;aspect-ratio:1}.haemo h2{font-size:15.6vw}
+ .desk{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}.desk .txt,.desk figure{position:relative;inset:auto;width:auto;height:auto}.desk .txt,.desk .plate{grid-column:1/-1}.desk figure{aspect-ratio:3/4}.desk .plate{aspect-ratio:1;width:88%;margin:6px auto}
+ .stage{padding:90px 0}.orbit{width:calc(100% + 24px);margin:24px -12px 0;aspect-ratio:3/4.5;--rx:29;--ry:35.5}.orbit .med{width:41cqw;margin:-20.5cqw 0 0 -20.5cqw;border-width:4px}.orbit .duet{height:57cqh}.orbit::after{width:100cqw;height:80cqh}
+ .look{grid-template-columns:1fr 1fr;gap:16px}.look>figure{grid-column:1/-1;grid-row:1}.clip.c1{transform:rotate(-3deg)}.clip.c2{transform:rotate(3deg)}
+ .dirs{margin-top:104px}.dirs ul{padding-left:44px}.bye{margin-top:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal-el{opacity:1;transform:none}
+ @media(min-width:701px){.wall-in{position:static;height:auto;padding-block:90px}.row{width:auto;overflow-x:auto;transform:none!important}}}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Page navigation"><a class="brand" href="index.html">Ayushi <i>M.</i></a><a class="back" href="index.html#about">Back to portfolio</a></nav>
-<main class="story">
- <header class="intro">
-  <div class="intro-copy reveal"><p class="kicker">About me</p><h1>Hi, I&rsquo;m<br>Ayushi.<em>I&rsquo;m rarely still.</em></h1><p>I&rsquo;m based in Kolkata, India, and currently studying Information Technology at the University of Calcutta.</p><p>But a degree does not really explain what I do. There is almost always something I&rsquo;m learning, something I&rsquo;m organising, something I&rsquo;m designing, something I&rsquo;m researching, something I&rsquo;m creating, or some completely new thing I&rsquo;ve decided I want to understand.</p><p><strong>I&rsquo;ve never really wanted to be good at just one thing.</strong> Not because I think I can master everything, but because I genuinely enjoy becoming capable at something I could not do before.</p><span class="intro-note script">That is probably the simplest way to explain me. &#8600;</span></div>
-  <div class="intro-images reveal"><figure class="photo"><img src="assets/about/working.webp" alt="Ayushi working on a laptop" fetchpriority="high"></figure><figure class="photo"><img src="assets/about/art-cafe.jpg" alt="Ayushi writing at an art cafe" fetchpriority="high"></figure><span class="intro-badge">always learning,<br>always making.</span></div>
- </header>
+<div id="cursor" aria-hidden="true"></div>
+<nav class="site-nav" id="siteNav" aria-label="Page"><button class="site-nav-toggle" id="siteNavToggle" type="button" aria-expanded="false" aria-controls="siteNavLinks">Menu</button>
+<div class="site-nav-links" id="siteNavLinks"><a href="index.html#about">&larr; Portfolio</a><a href="#education">Beginnings</a><a href="#campus">Campus</a><a href="#design">Design</a><a href="#building">Building</a><a href="#research">Research</a><a href="#offscreen">Off-screen</a><a href="#next">What&rsquo;s next</a></div></nav>
 
- <article class="essay">
-  <section class="story-beat" id="education">
-   <div class="beat-head reveal"><div><p class="beat-label">Before university</p><h2>Where the<br><em>curiosity started.</em></h2></div><p class="beat-lead">My interest in computers started in school, where Computer Science was one of my major academic subjects. By Class 12, a computer-related field had become one of my priorities for university.</p></div>
-   <div class="prose two-col reveal"><p>But my university journey did not begin exactly where I wanted it to. I initially joined the Department of Optics and Optoelectronics at the University of Calcutta. Information Technology, however, had always been the direction I wanted to move towards.</p><p>So during my first year, I worked towards making that change. Eventually, I upgraded to the Information Technology department.</p><p>For me, that was more than simply changing departments. It was the first time university really taught me that if there is somewhere you want to be, you can work towards getting there instead of simply accepting where you started.</p></div>
-   <div class="education-path-shell reveal" aria-label="Education pathway">
-    <div class="education-journey">
-     <article class="edu-stop"><span class="edu-node" aria-hidden="true">10</span><div class="edu-moment"><span class="year">2020 &mdash; 2021</span><h3>Secondary<br>(CBSE)</h3><p class="edu-place">BDMI International School</p><p class="edu-detail">Class 10 &middot; the school years that built a strong academic foundation.</p><div class="edu-result"><span>Percentage</span><strong>96%</strong></div></div></article>
-     <span class="edu-connector" aria-hidden="true"></span>
-     <article class="edu-stop"><span class="edu-node" aria-hidden="true">12</span><div class="edu-moment"><span class="year">2021 &mdash; 2023</span><h3>Higher Secondary<br>(CBSE)</h3><p class="edu-place">BDMI International School</p><p class="edu-detail">Class 12 &middot; PCM with Computer Science, where computers became a serious direction.</p><div class="edu-result"><span>Percentage</span><strong>95%</strong></div></div></article>
-     <span class="edu-connector down" aria-hidden="true"></span>
-     <article class="edu-stop"><span class="edu-node" aria-hidden="true">IT</span><div class="edu-moment"><span class="year">2023 &mdash; Present</span><h3>B.Tech in Information Technology</h3><p class="edu-place">University of Calcutta</p><p class="edu-detail">The current chapter: software, systems, data, research and everything being built around them.</p><div class="edu-result"><span>CGPA</span><strong>9.30 / 10.0</strong></div></div></article>
-    </div>
-    <p class="path-hint">Swipe to follow the full path &rarr;</p>
-   </div>
-   <blockquote class="pullquote reveal">Where I started was not where I had to stay. <em>I could work towards where I wanted to be.</em></blockquote>
-  </section>
+<main>
+<header class="hello"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+ <div class="open-in">
+  <div class="open-top"><a href="index.html">Ayushi M.</a><span>FOLIO / 2026</span></div>
+  <h1 aria-label="Hi, I’m Ayushi. I’m rarely still."><small aria-hidden="true">Hi, I&rsquo;m Ayushi. I&rsquo;m</small><span class="still" aria-hidden="true"><span style="--i:0">r</span><span style="--i:1">a</span><span style="--i:2">r</span><span style="--i:3">e</span><span style="--i:4">l</span><span style="--i:5">y</span><span class="sp"> </span><span style="--i:7">s</span><span style="--i:8">t</span><span style="--i:9">i</span><span style="--i:10">l</span><span style="--i:11">l</span><span style="--i:12">.</span></span></h1>
+  <div class="open-grid"><div>
+   <p class="sr">When I&rsquo;m not studying, I&rsquo;m probably designing. When I&rsquo;m not designing, I&rsquo;m probably organising something. When I&rsquo;m not organising something, I&rsquo;m probably working on an idea.</p>
+   <p class="swap" aria-hidden="true">When I&rsquo;m not <b id="swapA">studying,</b><br>I&rsquo;m probably <b id="swapB">designing.</b></p>
+   <p>I&rsquo;m based in Kolkata, studying Information Technology at the University of Calcutta. But a degree doesn&rsquo;t really explain what I do.</p>
+   <p>I&rsquo;ve never wanted to be good at just one thing. I don&rsquo;t think I can master everything. I just genuinely enjoy becoming capable at something I couldn&rsquo;t do before.</p>
+  </div>
+  <div class="open-pics"><figure class="cut"><img src="assets/about/working-cutout.webp" width="1000" height="964" alt="Ayushi working on a laptop" fetchpriority="high"></figure><figure class="snap" data-drift="22"><img src="assets/about/art-cafe.jpg" width="960" height="1280" alt="Ayushi sketching in a notebook at an art cafe"><figcaption class="script"><span>always learning, </span>always making</figcaption></figure></div></div>
+ </div>
+</header>
+<div class="strip" aria-hidden="true"><div class="marquee"><span>Student</span><span>Designer</span><span>Builder</span><span>Researcher</span><span>Founder</span><span>Organiser</span><span>Dancer</span><span>Artist</span><span>Student</span><span>Designer</span><span>Builder</span><span>Researcher</span><span>Founder</span><span>Organiser</span><span>Dancer</span><span>Artist</span><span>Student</span><span>Designer</span><span>Builder</span><span>Researcher</span><span>Founder</span><span>Organiser</span><span>Dancer</span><span>Artist</span><span>Student</span><span>Designer</span><span>Builder</span><span>Researcher</span><span>Founder</span><span>Organiser</span><span>Dancer</span><span>Artist</span></div></div>
 
-  <section class="story-beat">
-   <div class="beat-head reveal"><div><p class="beat-label">University life</p><h2>A different kind<br>of <em>problem-solving.</em></h2></div><p class="beat-lead">University has never been limited to academics. As Cultural Secretary, an idea only becomes an event after the people, timing, visuals and inevitable last-minute problems are held together.</p></div>
-   <div class="campus-map reveal">
-    <div class="campus-role"><div><span>Current university role</span><strong>Cultural Secretary</strong></div><p>Most days are less about sitting quietly and more about moving an idea through people until it becomes something everyone can experience.</p></div>
-    <div class="campus-flow-shell"><div class="campus-flow" aria-label="How Ayushi organises a university event"><article class="campus-step"><span class="campus-icon">01</span><b>Shape the idea</b><small>Understand what the event needs to feel like.</small></article><article class="campus-step"><span class="campus-icon">02</span><b>Bring people in</b><small>Coordinate teams, committees and different opinions.</small></article><article class="campus-step"><span class="campus-icon">03</span><b>Build the system</b><small>Plan the programme, visuals, timing and responsibilities.</small></article><article class="campus-step"><span class="campus-icon">04</span><b>Adapt quickly</b><small>Solve the things that never follow the original plan.</small></article><article class="campus-step"><span class="campus-icon">05</span><b>Make it happen</b><small>Turn all the moving pieces into one shared experience.</small></article></div></div>
-    <div class="campus-pressure"><span>limited time</span><i>+</i><span>limited resources</span><i>+</i><span>different opinions</span><b>and something still has to happen.</b></div>
-   </div>
-   <p class="campus-note reveal">Committees, hall activities and prize-related events taught me to work through ambiguity, not around it. They also kept bringing me back to design&mdash;the visual language that helps an event feel coherent before it even begins.</p>
-  </section>
+<div class="flow" id="flow"><svg id="thread" aria-hidden="true"><path class="ghost"/><path class="live"/><g class="branches"></g><circle r="7"/></svg>
 
-  <section class="story-beat" id="design">
-   <div class="beat-head reveal"><div><p class="beat-label">Design</p><h2>I do not just design<br>sometimes. <em>I design<br>almost everything.</em></h2></div><p class="beat-lead">Brand identities. Social creatives. Event graphics. Posters. Promotional material. Presentations. Visual systems. The details that make something feel like it belongs together.</p></div>
-   <div class="prose two-col reveal"><p>I consider myself a brand designer, and whenever I get the opportunity to design something, I usually take it. I&rsquo;ve designed for university events, fests, committees, organisations, and different things I&rsquo;ve been involved with over time.</p><p>Sometimes I&rsquo;m designing because someone specifically asked me to. Sometimes I&rsquo;m designing because I looked at something and thought, &ldquo;This could look much better.&rdquo;</p><p>I enjoy the entire process: understanding the identity of something, figuring out how it should communicate, choosing how it should look, building the visual language, and then seeing someone else use something I created. For me, design is not simply decoration. It is communication.</p></div>
-   <div class="design-showcase reveal" aria-roledescription="carousel" aria-label="Ayushi's design portfolio">
-    <div class="design-viewport">
-     <div class="design-track">
-      <figure class="design-slide" aria-label="Design portfolio cover, slide 1 of 12"><img src="assets/design-showcase/7.png" alt="Ayushi's design portfolio cover" loading="lazy"></figure>
-      <figure class="design-slide" aria-label="Travel flyers, slide 2 of 12"><img src="assets/design-showcase/8.webp" alt="A collection of travel flyer designs" loading="lazy"></figure>
-      <figure class="design-slide" aria-label="Record sleeves, slide 3 of 12"><img src="assets/design-showcase/9.webp" alt="A collection of record sleeve designs" loading="lazy"></figure>
-      <figure class="design-slide" aria-label="Packaging, slide 4 of 12"><img src="assets/design-showcase/10.webp" alt="Can packaging design concepts" loading="lazy"></figure>
-      <figure class="design-slide" aria-label="Concert posters, slide 5 of 12"><img src="assets/design-showcase/11.webp" alt="A collection of concert poster designs" loading="lazy"></figure>
-      <figure class="design-slide" aria-label="Food magazine, slide 6 of 12"><img src="assets/design-showcase/12.webp" alt="Editorial food magazine designs" loading="lazy"></figure>
-      <figure class="design-slide" aria-label="Brand boards, slide 7 of 12"><img src="assets/design-showcase/13.webp" alt="Aloe Aura brand board and identity system" loading="lazy"></figure>
-      <figure class="design-slide" aria-label="VOIDHAUS brand, slide 8 of 12"><img src="assets/design-showcase/14.webp" alt="VOIDHAUS visual identity design" loading="lazy"></figure>
-      <figure class="design-slide" aria-label="Tote bags, slide 9 of 12"><img src="assets/design-showcase/15.webp" alt="A collection of tote bag graphic designs" loading="lazy"></figure>
-      <figure class="design-slide" aria-label="Book covers, slide 10 of 12"><img src="assets/design-showcase/16.webp" alt="A collection of book cover designs" loading="lazy"></figure>
-      <figure class="design-slide" aria-label="Mugs, slide 11 of 12"><img src="assets/design-showcase/17.webp" alt="A collection of illustrated mug designs" loading="lazy"></figure>
-      <figure class="design-slide" aria-label="Advertisements and brochures, slide 12 of 12"><img src="assets/design-showcase/18.webp" alt="Advertisements, fan edits and brochure designs" loading="lazy"></figure>
-     </div>
-    </div>
-    <div class="design-controls"><span class="design-count" aria-live="polite">01 / 12</span><div class="arrow-group"><button class="arrow prev" type="button" aria-label="Previous design">&larr;</button><button class="arrow next" type="button" aria-label="Next design">&rarr;</button></div></div>
-   </div>
-  </section>
+<section class="ch" id="education"><i class="t" data-t style="--x:72;--y:0;--mx:96" aria-hidden="true"></i><i class="t" data-t data-loop=-46 style="--x:80;--y:9;--my:5.4;--mx:97" aria-hidden="true"></i>
+ <div class="eyebrow reveal-el"><span class="num">01</span><span class="arrow-line"></span>Beginnings</div>
+ <h2 class="reveal-el">Where the <i>curiosity</i><br>started.</h2>
+ <p class="reveal-el">With Computer Science in school. By Class 12, a computer-related field was where I wanted to be. Getting there took a detour.</p>
+ <i class="t s" data-t style="--mx:97" aria-hidden="true"></i>
+ <ol class="path">
+  <li class="stop  " style="--x:54"><i class="dot" data-t aria-hidden="true"></i><div class="reveal-el"><span class="when">2020 to 2021</span><h3>Class 10, CBSE</h3><strong>96%</strong><p>BDMI International School</p></div></li>
+  <li class="stop l " style="--x:47"><i class="dot" data-t aria-hidden="true"></i><div class="reveal-el"><span class="when">2021 to 2023</span><h3>Class 12, CBSE</h3><strong>95%</strong><p>PCM with Computer Science, BDMI International School</p></div></li>
+  <li class="stop l off" style="--x:84"><i class="dot" data-t aria-hidden="true"></i><i class="t" data-t style="--x:84;--y:62;--mx:5" aria-hidden="true"></i><div class="reveal-el"><span class="when">First year of university</span><h3>Optics and Optoelectronics</h3><p>Not where I wanted to begin. IT had always been the direction, so I spent the year working towards it.</p></div></li>
+  <li class="stop  " style="--x:38"><i class="dot" data-t aria-hidden="true"></i><i class="t" data-t style="--x:2;--y:100;--mx:2" aria-hidden="true"></i><div class="reveal-el"><span class="when">2023 to now</span><h3>B.Tech in Information Technology</h3><strong>9.30 CGPA</strong><p>University of Calcutta. I made the move, and I&rsquo;m still in it.</p></div></li>
+ </ol>
+ <p class="lit" id="lit">Where I started was not where I <em>had to stay.</em></p>
+ <i class="t" data-t style="--x:2;--y:97;--mx:2" aria-hidden="true"></i>
+</section>
 
-  <section class="story-beat">
-   <div class="beat-head reveal"><div><p class="beat-label">Building &amp; creating</p><h2>I like being involved<br><em>in the whole process.</em></h2></div><p class="beat-lead">I participate in hackathons and build things because I like taking an idea from nothing to something tangible.</p></div>
-   <div class="prose two-col reveal"><p>But I do not enjoy being restricted to just the technical side. I like thinking about the problem. I like designing the solution. I like figuring out how it should work. I like building it.</p><p>I like presenting it. I like explaining it. And I like hearing someone challenge the idea and having to rethink it.</p><p>That is also why pitching has become something I enjoy. There is something fascinating about taking an idea that makes perfect sense inside your own head and trying to make it make sense inside somebody else&rsquo;s.</p></div>
-   <div class="hackathon-grid reveal"><figure class="hack-photo"><img src="assets/about/hackathon-pitch.jpg" alt="Ayushi and her team presenting to a panel" loading="lazy"></figure><figure class="hack-photo"><img src="assets/about/hackathon-team.webp" alt="Ayushi with her hackathon team" loading="lazy"></figure><figure class="hack-photo"><img src="assets/about/pitching.webp" alt="Ayushi pitching a project" loading="lazy"></figure><figure class="hack-photo"><img src="assets/about/business-prize.webp" alt="Ayushi and her team after receiving recognition" loading="lazy"></figure></div>
-  </section>
+<section class="ch" id="campus"><i class="t" data-t style="--x:50;--y:0;--mx:50" aria-hidden="true"></i><i class="t" data-t style="--x:97;--y:16;--mx:98" aria-hidden="true"></i><i class="t" data-t style="--x:98;--y:60;--mx:98" aria-hidden="true"></i>
+ <div class="eyebrow reveal-el"><span class="num">02</span><span class="arrow-line"></span>Campus</div>
+ <div class="campus"><div class="arch"><figure class="reveal-el"><img src="assets/about/art-campus.webp" alt="Ayushi making a peacock rangoli on the ground at university" loading="lazy"></figure><span class="script reveal-el">rangoli, one petal at a time</span></div>
+ <div><h2 class="reveal-el" style="margin-top:0">A different kind of <i>problem-solving.</i></h2>
+ <p class="reveal-el">I&rsquo;m the Cultural Secretary. Most days are about moving an idea through people until it becomes something everyone can experience.</p>
+ <ol class="steps"><li class="reveal-el" style="--d:0"><b>Shape the idea</b><span>What does this event need to feel like?</span></li><li class="reveal-el" style="--d:1"><b>Bring people in</b><span>Teams, committees and different opinions.</span></li><li class="reveal-el" style="--d:2"><b>Build the system</b><span>Programme, visuals, timing, responsibilities.</span></li><li class="reveal-el" style="--d:3"><b>Adapt quickly</b><span>Something never follows the original plan.</span></li><li class="reveal-el" style="--d:4"><b>Make it happen</b><span>Every moving piece, one shared experience.</span></li></ol></div></div>
+ <p class="sum reveal-el">limited time <i>+</i> limited resources <i>+</i> different opinions <em>and something still has to happen.</em></p>
+</section>
 
-  <section class="story-beat">
-   <div class="research-thread"><div class="question-stack reveal"><p class="beat-label">Research &amp; academia</p><span>What?</span><span>Why?</span><span>Another way?</span></div><div class="research-copy reveal"><p>One of my biggest goals now is higher education. I&rsquo;ve realised that I genuinely love academia. I like studying. I like reading. I like asking questions. And I have a particular problem with stopping at the first answer.</p><p>If I understand what something does, I immediately want to know why. If I understand why, I want to know whether there is another way. And if there is another way, I want to know which one is better and why.</p><p>That curiosity is what draws me towards research. I&rsquo;ve started writing academic papers and exploring research alongside everything else I&rsquo;m doing. I do not know exactly where that path will take me yet, but I know I want to pursue higher studies and spend more time in an environment where asking difficult questions is encouraged rather than inconvenient.</p></div></div>
-   <div class="haemologix-line reveal"><h3>Haemologix.</h3><div class="haemologix-copy"><p>Among everything I&rsquo;ve explored, Haemologix is particularly special to me. I co-founded it with Aftab, and unlike many things that begin as an interesting idea, this one came from a personal experience.</p><p>It became an opportunity to do much more than build something. It meant researching a problem, thinking about people, developing an idea, designing it, communicating it, pitching it, and figuring out how something that starts as a thought can become something tangible.</p><p>It also taught me that I do not want to choose between being a builder, designer, researcher, or entrepreneur. I want to explore all of them.</p><a href="case-studies/haemologix.html">Read the Haemologix case study &rarr;</a></div></div>
-  </section>
+<section class="wall" id="design"><div class="wall-in">
+ <div class="wall-head"><div><div class="eyebrow reveal-el"><span class="num">03</span><span class="arrow-line"></span>Design</div><h2>I design <i>almost everything.</i></h2></div><p>Sometimes because someone asked. Sometimes because I looked at something and thought, &ldquo;This could look much better.&rdquo;</p></div>
+ <div class="rows"><div class="row" data-row="1"><button class="work" type="button" data-full="assets/design-showcase/7.png" data-cap="Portfolio cover"><img src="assets/design-showcase/7.png" alt="Ayushi's design portfolio cover" loading="lazy"><span>Portfolio cover</span></button><button class="work" type="button" data-full="assets/design-showcase/8.webp" data-cap="Travel flyers"><img src="assets/design-showcase/8.webp" alt="A collection of travel flyer designs" loading="lazy"><span>Travel flyers</span></button><button class="work" type="button" data-full="assets/design-showcase/9.webp" data-cap="Record sleeves"><img src="assets/design-showcase/9.webp" alt="A collection of record sleeve designs" loading="lazy"><span>Record sleeves</span></button><button class="work" type="button" data-full="assets/design-showcase/10.webp" data-cap="Packaging"><img src="assets/design-showcase/10.webp" alt="Can packaging design concepts" loading="lazy"><span>Packaging</span></button><button class="work" type="button" data-full="assets/design-showcase/11.webp" data-cap="Concert posters"><img src="assets/design-showcase/11.webp" alt="A collection of concert poster designs" loading="lazy"><span>Concert posters</span></button><button class="work" type="button" data-full="assets/design-showcase/12.webp" data-cap="Food magazine"><img src="assets/design-showcase/12.webp" alt="Editorial food magazine designs" loading="lazy"><span>Food magazine</span></button></div><div class="row" data-row="-1"><button class="work" type="button" data-full="assets/design-showcase/13.webp" data-cap="Brand boards"><img src="assets/design-showcase/13.webp" alt="Aloe Aura brand board and identity system" loading="lazy"><span>Brand boards</span></button><button class="work" type="button" data-full="assets/design-showcase/14.webp" data-cap="VOIDHAUS"><img src="assets/design-showcase/14.webp" alt="VOIDHAUS visual identity design" loading="lazy"><span>VOIDHAUS</span></button><button class="work" type="button" data-full="assets/design-showcase/15.webp" data-cap="Tote bags"><img src="assets/design-showcase/15.webp" alt="A collection of tote bag graphic designs" loading="lazy"><span>Tote bags</span></button><button class="work" type="button" data-full="assets/design-showcase/16.webp" data-cap="Book covers"><img src="assets/design-showcase/16.webp" alt="A collection of book cover designs" loading="lazy"><span>Book covers</span></button><button class="work" type="button" data-full="assets/design-showcase/17.webp" data-cap="Mugs"><img src="assets/design-showcase/17.webp" alt="A collection of illustrated mug designs" loading="lazy"><span>Mugs</span></button><button class="work" type="button" data-full="assets/design-showcase/18.webp" data-cap="Ads and brochures"><img src="assets/design-showcase/18.webp" alt="Advertisements, fan edits and brochure designs" loading="lazy"><span>Ads and brochures</span></button></div></div>
+ <p class="wall-end script">not decoration. communication.</p>
+</div></section>
 
-  <section class="story-beat">
-   <div class="beat-head reveal"><div><p class="beat-label">Outside technology</p><h2>The other things<br><em>that make me, me.</em></h2></div><p class="beat-lead">There is a lot of my life that has nothing to do with computers. And I think that is important.</p></div>
-   <div class="outside-intro reveal"><p>These are not separate portfolios competing for attention. They are simply other ways I have learned to observe, practise, express, make and become more capable.</p></div>
+<section class="ch" id="building"><i class="t" data-t style="--x:60;--y:0;--mx:60" aria-hidden="true"></i><i class="t" data-t style="--x:1.6;--y:14;--mx:2" aria-hidden="true"></i><i class="t" data-t style="--x:1.6;--y:82;--mx:2" aria-hidden="true"></i>
+ <div class="pile"><div class="pile-text"><div class="eyebrow reveal-el"><span class="num">04</span><span class="arrow-line"></span>Building</div>
+  <h2 class="reveal-el">I like the <i>whole process.</i></h2>
+  <p>Hackathons let me take an idea from nothing to something real. I like to</p>
+  <ol class="verbs" id="verbs"><li>think about the problem,</li><li>design the solution,</li><li>work out how it should work,</li><li>build it,</li><li>present it,</li><li>hear someone challenge it,</li><li>and rethink it.</li></ol></div>
+ <div class="prints" id="prints"><figure class="print" style="--n:0;--r:-2.5deg"><img src="assets/about/hackathon-team.webp" alt="Ayushi with her hackathon team" loading="lazy"><figcaption>the team</figcaption></figure><figure class="print" style="--n:1;--r:2deg"><img src="assets/about/hackathon-pitch.jpg" alt="Ayushi and her team presenting to a panel" loading="lazy"><figcaption>in front of the panel</figcaption></figure><figure class="print" style="--n:2;--r:-1.4deg"><img src="assets/about/pitching.webp" alt="Ayushi pitching a project with a microphone" loading="lazy"><figcaption>making it make sense in someone else’s head</figcaption></figure><figure class="print" style="--n:3;--r:2.6deg"><img src="assets/about/business-prize.webp" alt="Ayushi and her team wearing medals after LaunchX" loading="lazy"><figcaption>after LaunchX</figcaption></figure></div></div>
+</section>
 
-   <div class="scrap-chapter reveal"><div class="scrap-title"><h3>Art.</h3><p>I draw and sketch. Art gives me a different way of observing the world&mdash;proportions, expressions, shapes, shadows and details I might otherwise overlook. The work, the making and the recognition all belong to the same scrapbook.</p></div><div class="scrap-grid art-scrap"><figure class="scrap-photo p1"><img src="assets/about/art-campus.webp" alt="Ayushi creating rangoli art at university" loading="lazy"></figure><figure class="scrap-photo p2"><img src="assets/about/art-piece-clay.webp" alt="A hand-painted clay artwork by Ayushi" loading="lazy"></figure><figure class="scrap-photo p3"><img src="assets/about/art-sketches.webp" alt="Fashion sketches by Ayushi" loading="lazy"></figure><figure class="scrap-photo p4"><img src="assets/about/art-collage.webp" alt="A collection of drawings by Ayushi" loading="lazy"></figure><figure class="scrap-photo p5"><img src="assets/about/art-award.webp" alt="Ayushi receiving recognition for art" loading="lazy"></figure><figure class="scrap-photo p6"><img src="assets/about/art-prize.webp" alt="Ayushi's art certificates, medal and trophy" loading="lazy"></figure></div></div>
+<section class="ch" id="research"><i class="t" data-t style="--x:30;--y:0;--mx:30" aria-hidden="true"></i><i class="t" data-t data-loop=-34 style="--x:97;--y:20;--mx:98" aria-hidden="true"></i><i class="t" data-t style="--x:98;--y:70;--mx:98" aria-hidden="true"></i>
+ <div class="eyebrow reveal-el"><span class="num">05</span><span class="arrow-line"></span>Research</div>
+ <div class="qs">
+  <div class="q reveal-el" style="--s:clamp(54px,7vw,108px)"><b>What?</b><p>I have a particular problem with stopping at the first answer. If I understand what something does, I immediately want to know why.</p></div>
+  <div class="q reveal-el" style="--s:clamp(62px,10vw,156px)"><b>Why?</b><p>And once I understand why, I want to know whether there is another way.</p></div>
+  <div class="q reveal-el" style="--s:clamp(58px,9.6vw,150px)"><b>Another way?</b><p>Then I want to know which one is better. It&rsquo;s what draws me to research. I&rsquo;ve started writing academic papers, and I want to spend more time where difficult questions are encouraged.</p></div>
+ </div>
+</section>
 
-   <div class="scrap-chapter reveal"><div class="scrap-title"><h3>Dance.</h3><p>Classical dance has been one of my longer-running creative pursuits. There is no shortcut around practice. You repeat something until your body understands what your mind already knows. It has taught me discipline, patience, expression and attention to tiny details.</p></div><div class="scrap-grid dance-scrap"><figure class="scrap-photo p1"><img src="assets/about/dance-stage.webp" alt="Ayushi performing classical dance on stage" loading="lazy"></figure><figure class="scrap-photo p2"><img src="assets/about/dance-red.webp" alt="Ayushi performing under red stage lights" loading="lazy"></figure><figure class="scrap-photo p3"><img src="assets/about/dance-purple.webp" alt="Ayushi performing classical dance in purple" loading="lazy"></figure><figure class="scrap-photo p4"><img src="assets/about/dance-award.jpg" alt="Ayushi receiving recognition for dance" loading="lazy"></figure></div></div>
+<section class="ch" id="haemologix"><i class="t" data-t style="--x:50;--y:0;--mx:50" aria-hidden="true"></i><i class="t" data-t style="--x:2;--y:24;--mx:2" aria-hidden="true"></i><i class="t" data-t style="--x:3;--y:88;--mx:2" aria-hidden="true"></i>
+ <div class="haemo"><div class="duo reveal-el" data-drift="-18"><img src="assets/haemologix/cofounders.webp" alt="Haemologix co-founders Aftab Alam and Ayushi Mandal" loading="lazy"></div>
+ <div><div class="eyebrow reveal-el"><span class="num">06</span><span class="arrow-line"></span>The one that stayed</div><h2 class="reveal-el">Haemologix.</h2>
+ <p class="lead reveal-el">Many things begin as an interesting idea. This one came from a personal experience.</p>
+ <p class="reveal-el">I co-founded it with Aftab. It meant researching a problem, designing for it, building it and pitching it. It also taught me that I don&rsquo;t want to choose between builder, designer, researcher and entrepreneur.</p>
+ <a class="btn pull reveal-el" href="case-studies/haemologix.html">Read the case study &rarr;</a></div></div>
+</section>
 
-   <div class="scrap-chapter reveal"><div class="scrap-title"><h3>Fashion.</h3><p>I enjoy putting together looks and experimenting with how clothes, styling and visual identity can become another form of expression. One Regency-inspired look, built from thrifted pieces and handmade details, was later featured by The Telegraph and My Kolkata.</p></div><div class="scrap-grid fashion-scrap"><figure class="scrap-photo p1"><img src="assets/about/fashion-press.webp" alt="The Telegraph feature of Ayushi's Regency-inspired styling" loading="lazy"></figure><figure class="scrap-photo p2"><img src="assets/about/fashion-portrait.webp" alt="Ayushi in her Regency-inspired look" loading="lazy"></figure><figure class="scrap-photo p3"><img src="assets/about/fashion-social.webp" alt="My Kolkata social feature of Ayushi's look" loading="lazy"></figure></div></div>
-  </section>
+<section class="ch" id="offscreen"><i class="t" data-t style="--x:60;--y:0;--mx:60" aria-hidden="true"></i><i class="t" data-t style="--x:97;--y:7;--mx:98" aria-hidden="true"></i><i class="t" data-t style="--x:50;--y:19;--my:62;--mx:98" aria-hidden="true"></i>
+ <div class="eyebrow reveal-el"><span class="num">07</span><span class="arrow-line"></span>Off-screen</div>
+ <h2 class="reveal-el">The other things<br><i>that make me, me.</i></h2>
+ <p class="reveal-el" style="margin-bottom:90px">A lot of my life has nothing to do with computers. I think that&rsquo;s important.</p>
+ <div class="desk"><div class="txt reveal-el"><h3 class="name">Art</h3><p>It makes me look properly: proportions, expressions, shadows, the details I&rsquo;d otherwise miss.</p></div>
+  <figure class="plate" id="plate"><img src="assets/about/art-piece-clay.webp" alt="A clay plate hand-painted by Ayushi, showing a woman carrying fish" loading="lazy"></figure>
+  <figure class="a1" style="--r:-4deg"><img src="assets/about/art-collage.webp" alt="Portrait drawings by Ayushi" loading="lazy"></figure><figure class="a2" style="--r:5deg"><img src="assets/about/art-sketches.webp" alt="Fashion sketches by Ayushi" loading="lazy"></figure><figure class="a3" style="--r:3deg"><img src="assets/about/art-prize.webp" alt="Ayushi&#39;s art certificates, medal and trophy" loading="lazy"></figure><figure class="a4" style="--r:-3deg"><img src="assets/about/art-award.webp" alt="Ayushi holding an art certificate and trophy" loading="lazy"></figure></div>
+</section>
 
-  <section class="story-beat">
-   <div class="common-thread"><div class="reveal"><p class="beat-label">The common thread</p><h2>I do not want<br>to be <em>just<br>one thing.</em></h2><div class="identity-list"><span>Student</span><span>Designer</span><span>Builder</span><span>Researcher</span><span>Founder</span><span>Organiser</span><span>Dancer</span><span>Artist</span></div></div><div class="closing-copy reveal"><p>If you looked at different parts of my life separately, they might seem unrelated. Technology. Design. Research. Entrepreneurship. Dance. Art. Fashion. Event management. Academics.</p><p>But I do not really think of them as separate identities. They all come from the same place. I like learning. I like creating. I like figuring things out. I like being useful. I like making things better. And I like becoming capable of doing things I could not do before.</p><p>I think the most accurate description of me might be this: I&rsquo;m never really still. When I&rsquo;m not studying, I&rsquo;m probably designing. When I&rsquo;m not designing, I&rsquo;m probably organising something. When I&rsquo;m not organising something, I&rsquo;m probably working on an idea. And when I&rsquo;m finally doing none of those things, there is a good chance I&rsquo;ve found something completely new that I now want to learn.</p><p>I do not think that restlessness is something I want to get rid of. It is what keeps me moving.</p></div></div>
-   <p class="last-line reveal">I do not have a perfectly linear five-year plan.<br><em>I have directions.</em></p>
-   <div class="prose two-col reveal"><p>I want to pursue higher studies. I want to explore research more seriously. I want to keep building. I want to keep designing. I want to keep creating.</p><p>I want to keep participating, organising, pitching, experimenting, and occasionally saying yes to things I have absolutely no idea how to do yet. Because I think that is how I have grown so far&mdash;not by choosing one identity and staying inside it, but by constantly adding another layer.</p><p>I am still figuring out whatever comes next. And that is probably my favourite part.</p></div>
-   <a class="button" href="index.html#projects">Explore my work &rarr;</a>
-  </section>
- </article>
+<section class="stage" id="dance"><div class="stage-in"><div class="stage-top"><h3 class="name reveal-el">Dance</h3><p class="reveal-el">Classical dance has no shortcut around practice. You repeat something until your body understands what your mind already knows.</p></div>
+ <div class="orbit" id="orbit"><figure class="med" data-a="205" style="--c:-0.906;--s:-0.423;--oy:24%;--z:1.12"><img src="assets/about/dance-stage.webp" alt="Ayushi performing classical dance on stage" loading="lazy"></figure><figure class="med" data-a="335" style="--c:0.906;--s:-0.423;--oy:42%"><img src="assets/about/dance-purple.webp" alt="Ayushi performing classical dance in purple" loading="lazy"></figure><figure class="med front" data-a="90" style="--c:0.000;--s:1.000;--oy:62%"><img src="assets/about/dance-red.webp" alt="Ayushi performing under red stage lights" loading="lazy"></figure><figure class="duet"><img src="assets/about/dance-award-cutout.webp" width="670" height="1224" alt="Ayushi receiving a memento and certificate for dance" loading="lazy"></figure></div></div>
+</section>
+
+<section class="ch" id="fashion"><i class="t" data-t style="--x:70;--y:0;--mx:70" aria-hidden="true"></i><i class="t" data-t style="--x:97;--y:12;--mx:98" aria-hidden="true"></i><i class="t" data-t style="--x:97;--y:80;--mx:98" aria-hidden="true"></i>
+ <h3 class="name reveal-el">Fashion</h3>
+ <p class="reveal-el">One Regency-inspired look, built from thrifted pieces and handmade details, ended up in The Telegraph and My Kolkata.</p>
+ <div class="look"><button class="clip c1" type="button" data-full="assets/about/fashion-press.webp" data-cap="The Telegraph"><img src="assets/about/fashion-press.webp" width="1400" height="1750" alt="The Telegraph feature on Ayushi&#39;s Regency-inspired outfit" loading="lazy"><span>The Telegraph</span></button><figure class=""><img src="assets/about/fashion-portrait.webp" alt="Ayushi in her black and gold Regency-inspired look" loading="lazy"></figure><button class="clip c2" type="button" data-full="assets/about/fashion-social.webp" data-cap="My Kolkata"><img src="assets/about/fashion-social.webp" width="789" height="1202" alt="My Kolkata post featuring Ayushi&#39;s look" loading="lazy"><span>My Kolkata</span></button></div>
+</section>
+
+<section class="ch end" id="next"><i class="t" data-t style="--x:62;--y:0;--mx:60" aria-hidden="true"></i><i class="t" data-t data-loop=-52 style="--x:78;--y:14;--my:4;--mx:96" aria-hidden="true"></i>
+ <div class="eyebrow reveal-el"><span class="num">08</span><span class="arrow-line"></span>The common thread</div>
+ <h2 class="reveal-el">I don&rsquo;t want to be <i>just one thing.</i></h2>
+ <p class="reveal-el">Looked at separately, the parts of my life might seem unrelated. I don&rsquo;t think of them that way. They all come from the same place: I like learning, making, and figuring things out.</p>
+ <i class="t s" data-t style="--mx:97" aria-hidden="true"></i>
+ <div class="dirs"><div><i class="t s m" data-t style="left:calc(10px - var(--pad))" aria-hidden="true"></i><h3 class="reveal-el">I don&rsquo;t have a perfectly linear five-year plan. <i>I have directions.</i></h3></div>
+ <ul id="dirs"><li>higher studies</li><li>research, more seriously</li><li>keep building</li><li>keep designing</li><li>keep creating</li><li>yes to things I have no idea how to do yet</li></ul></div>
+ <div class="bye reveal-el"><p>I&rsquo;m still figuring out whatever comes next. That&rsquo;s probably my favourite part.</p><div><a class="btn solid" href="index.html#projects">Explore my work &rarr;</a><a class="btn" href="index.html#connect">Say hello &rarr;</a></div></div>
+</section>
+</div>
 </main>
-<footer class="footer"><span>Ayushi M. &middot; Folio / 2026</span><span>Built with curiosity in Kolkata</span></footer>
+<footer><span>Ayushi M. &middot; Folio / 2026</span><span>Built with curiosity in Kolkata</span></footer>
+<dialog id="viewer" aria-label="Image viewer"><img id="viewerImg" src="data:," alt=""><div class="dlg"><span id="viewerCap"></span><button type="button" id="vPrev" aria-label="Previous">&larr;</button><button type="button" id="vNext" aria-label="Next">&rarr;</button><button type="button" id="vClose">Close</button></div></dialog>
 <script>
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}}),{threshold:.08});
-document.querySelectorAll('.reveal').forEach(element=>observer.observe(element));
-const track=document.querySelector('.design-track');const slides=[...document.querySelectorAll('.design-slide')];const count=document.querySelector('.design-count');let active=0;
-function showSlide(index){active=(index+slides.length)%slides.length;track.style.transform=`translateX(-${active*100}%)`;count.textContent=`${String(active+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;slides.forEach((slide,i)=>slide.setAttribute('aria-hidden',i!==active));}
-document.querySelector('.arrow.prev').addEventListener('click',()=>showSlide(active-1));document.querySelector('.arrow.next').addEventListener('click',()=>showSlide(active+1));document.querySelector('.design-showcase').addEventListener('keydown',event=>{if(event.key==='ArrowLeft')showSlide(active-1);if(event.key==='ArrowRight')showSlide(active+1)});showSlide(0);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const small=matchMedia('(max-width:700px)'),stack=matchMedia('(max-width:1100px)');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+// 0 when the element's top reaches `from` of the viewport height, 1 when its bottom reaches `to`
+const progress=(el,from=1,to=0)=>{const r=el.getBoundingClientRect(),h=innerHeight;return clamp((h*from-r.top)/(r.height+h*(from-to)));};
+
+/* cursor, as on the home page */
+const cursor=$('#cursor');
+addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';});
+document.addEventListener('mouseover',e=>cursor.classList.toggle('hover',Boolean(e.target.closest('a,button,.desk figure'))));
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+$$('.reveal-el').forEach(el=>io.observe(el));
+
+/* opening line keeps changing */
+const pairs=[['studying,','designing.'],['designing,','organising something.'],['organising,','working on an idea.'],['doing any of that,','learning something new.']];
+let pair=0;
+if(!calm) setInterval(()=>{
+  if(document.hidden) return;
+  const a=$('#swapA'),b=$('#swapB');
+  a.classList.add('out');b.classList.add('out');
+  setTimeout(()=>{pair=(pair+1)%pairs.length;a.textContent=pairs[pair][0];b.textContent=pairs[pair][1];a.classList.remove('out');b.classList.remove('out');},380);
+},3000);
+
+/* quote lights up word by word */
+const lit=$('#lit');
+(function split(node){[...node.childNodes].forEach(n=>{
+  if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return;}const s=document.createElement('span');s.textContent=w;f.append(s);});n.replaceWith(f);}
+  else split(n);});})(lit);
+const words=[...lit.querySelectorAll('span')];
+
+/* the thread */
+const flow=$('#flow'),svg=$('#thread'),ghost=svg.querySelector('.ghost'),live=svg.querySelector('.live'),head=svg.querySelector('circle'),branches=svg.querySelector('.branches');
+let total=0,table=[],drawn=0,trunk=0;
+const spot=(el,box)=>{const r=el.getBoundingClientRect();return {x:r.left-box.left+r.width/2,y:r.top-box.top+r.height/2,loop:Number(el.dataset.loop||0)};};
+function weave(){
+  const box=flow.getBoundingClientRect(),pts=$$('#flow [data-t]').filter(el=>el.getClientRects().length).map(el=>spot(el,box)),list=$('#dirs'),lb=list.getBoundingClientRect();
+  const end={x:stack.matches?10:lb.left-box.left-Math.min(130,innerWidth*.08),y:lb.top-box.top+(stack.matches?-30:lb.height/2)};
+  pts.push({...end,loop:0});
+  const curve=(a,b)=>{const m=(b.y-a.y)*.5;return `C${a.x},${a.y+m} ${b.x},${b.y-m} ${b.x},${b.y}`;};
+  let d=`M${pts[0].x},${pts[0].y}`;
+  pts.forEach((p,i)=>{if(i)d+=curve(pts[i-1],p);if(p.loop){const r=Math.abs(p.loop)*(small.matches?.5:1),s=Math.sign(p.loop);d+=`a${r},${r} 0 0 ${s>0?0:1} ${2*r*s},0a${r},${r} 0 0 ${s>0?0:1} ${-2*r*s},0`;}});
+  ghost.setAttribute('d',d);live.setAttribute('d',d);
+  /* walk the same route ourselves: far cheaper on phones than asking the browser for points */
+  let len=0,top=0,px=pts[0].x,py=pts[0].y;table=[[py,0,px,py]];
+  const step=(x,y)=>{len+=Math.hypot(x-px,y-py);px=x;py=y;top=Math.max(top,y);table.push([top,len,x,y]);};
+  pts.forEach((p,i)=>{
+    if(i){const a=pts[i-1],m=(p.y-a.y)*.5;for(let k=1;k<=32;k++){const t=k/32,u=1-t,e=u*u*u+3*u*u*t;step(a.x*e+p.x*(1-e),u*u*u*a.y+3*u*u*t*(a.y+m)+3*u*t*t*(p.y-m)+t*t*t*p.y);}}
+    if(p.loop){const r=Math.abs(p.loop)*(small.matches?.5:1),s=Math.sign(p.loop);for(let k=1;k<=32;k++){const g=k/32*2*Math.PI;step(p.x+s*r*(1-Math.cos(g)),p.y+r*Math.sin(g));}}
+  });
+  total=len;live.setAttribute('pathLength',total);live.style.strokeDasharray=total;
+  trunk=end.y;
+  branches.innerHTML=[...list.children].map(li=>{const r=li.getBoundingClientRect(),x=r.left-box.left+4,y=r.top-box.top+r.height/2,m=(x-end.x)*.55;
+    return stack.matches?`<path pathLength="1" d="M${end.x},${end.y}V${y-24}Q${end.x},${y} ${x},${y}"/>`:`<path pathLength="1" d="M${end.x},${end.y}C${end.x+m},${end.y} ${x-m},${y} ${x},${y}"/>`;}).join('');
+  branches.style.strokeDasharray='1 1';
+  drawThread(true);
+}
+function lengthAt(y){let a=0,b=table.length-1;if(!b||b<0)return 0;while(a<b){const m=(a+b+1)>>1;table[m][0]<=y?a=m:b=m-1;}
+  const p=table[a],n=table[Math.min(a+1,table.length-1)],gap=n[0]-p[0];return p[1]+(gap>0?clamp((y-p[0])/gap)*(n[1]-p[1]):0);}
+function drawThread(jump){
+  const y=innerHeight*.62-flow.getBoundingClientRect().top,goal=calm?total:lengthAt(y);
+  drawn=jump||calm?goal:drawn+(goal-drawn)*.14;if(Math.abs(goal-drawn)<.5)drawn=goal;
+  live.style.strokeDashoffset=total-drawn;
+  let a=0,b=table.length-1;while(a<b){const m=(a+b+1)>>1;table[m][1]<=drawn?a=m:b=m-1;}
+  const p=table[a],q=table[Math.min(a+1,table.length-1)],f=q[1]>p[1]?(drawn-p[1])/(q[1]-p[1]):0;
+  head.style.transform=`translate(${p[2]+(q[2]-p[2])*f}px,${p[3]+(q[3]-p[3])*f}px)`;
+  branches.style.strokeDashoffset=calm?0:1-clamp((y-trunk)/(innerHeight*.26));
+  return drawn!==goal;
+}
+
+/* everything that moves with the scroll */
+const wall=$('#design'),rows=$$('.row'),verbs=[...$('#verbs').children],prints=$('#prints'),plate=$('#plate img'),meds=$$('.med'),drift=$$('[data-drift]'),plateBox=$('#plate'),orbit=$('#orbit');
+const sideways=()=>!small.matches&&!calm;
+let over=0;
+function measure(){
+  over=sideways()?Math.max(...rows.map(r=>r.scrollWidth))-innerWidth:0;
+  wall.style.height=over>0?`${over*1.15+innerHeight}px`:'';
+  weave();
+}
+const near=r=>r.bottom>-200&&r.top<innerHeight+200,part=r=>clamp((innerHeight-r.top)/(innerHeight+r.height));
+let lastVerb=-1;
+function frame(){
+  const wr=wall.getBoundingClientRect();
+  if(calm){if(lastVerb<0){lastVerb=0;verbs.forEach(v=>v.classList.add('on'));}return;}
+  const lr=lit.getBoundingClientRect(),pp=progress(prints,.6,.75),pl=plateBox.getBoundingClientRect(),ar=orbit.getBoundingClientRect(),dr=drift.map(el=>el.getBoundingClientRect());
+  if(over>0&&near(wr)){const p=clamp(-wr.top/(wr.height-innerHeight));rows.forEach(r=>{r.style.transform=`translate3d(${-(r.dataset.row>0?p:1-p)*over}px,0,0)`;});}
+  if(near(lr)){const lp=clamp((innerHeight*.86-lr.top)/(innerHeight*.5))*(words.length+1);words.forEach((w,i)=>w.style.setProperty('--o',clamp(lp-i,.16,1)));}
+  const n=Math.min(verbs.length-1,Math.floor(pp*verbs.length));
+  if(n!==lastVerb){lastVerb=n;verbs.forEach((v,i)=>{v.classList.toggle('on',i<=n);v.classList.toggle('now',i===n);});}
+  if(near(pl))plate.style.transform=`rotate(${(part(pl)-.5)*150}deg)`;
+  if(near(ar)){const turn=(part(ar)-.5)*110;meds.forEach(m=>{const a=(+m.dataset.a+turn)*Math.PI/180;m.style.setProperty('--c',Math.cos(a).toFixed(4));m.style.setProperty('--s',Math.sin(a).toFixed(4));});}
+  drift.forEach((el,i)=>{if(near(dr[i]))el.style.translate=`0 ${(part(dr[i])-.5)*el.dataset.drift*2}px`;});
+}
+let ticking=false;
+function tick(){frame();if(drawThread())requestAnimationFrame(tick);else ticking=false;}
+function kick(){if(!ticking){ticking=true;requestAnimationFrame(tick);}}
+addEventListener('scroll',()=>{kick();spy();},{passive:true});
+let wait;const later=()=>{clearTimeout(wait);wait=setTimeout(()=>{measure();kick();},120);};
+let wide=innerWidth;addEventListener('resize',()=>{if(small.matches&&innerWidth===wide)return;wide=innerWidth;later();});
+new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('rest',!e.isIntersecting))).observe($('.hello'));
+new ResizeObserver(later).observe(flow);document.fonts?.ready.then(later);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$$('.work img').forEach(i=>i.loading='eager');o.disconnect();}}),{rootMargin:'900px'}).observe(wall);
+
+/* menu */
+const nav=$('#siteNav'),toggle=$('#siteNavToggle'),links=$$('#siteNavLinks a[href^="#"]');
+const setMenu=o=>{nav.classList.toggle('open',o);toggle.setAttribute('aria-expanded',o);};
+toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+document.addEventListener('click',e=>{if(e.target.closest('#siteNavLinks a')||!e.target.closest('#siteNav'))setMenu(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);toggle.focus();}});
+function spy(){let c=null;links.forEach(l=>{if($(l.hash).getBoundingClientRect().top<innerHeight*.45)c=l;});links.forEach(l=>l===c?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));}
+
+/* viewer */
+const viewer=$('#viewer');let set=[],at=0;
+function show(i){at=(i+set.length)%set.length;const b=set[at];$('#viewerImg').src=b.dataset.full;$('#viewerImg').alt=b.querySelector('img').alt;$('#viewerCap').textContent=b.dataset.cap;}
+$$('[data-full]').forEach(b=>b.addEventListener('click',()=>{set=$$(b.classList.contains('work')?'.work':'.clip');show(set.indexOf(b));viewer.showModal();viewer.append(cursor);}));
+$('#vPrev').addEventListener('click',()=>show(at-1));$('#vNext').addEventListener('click',()=>show(at+1));$('#vClose').addEventListener('click',()=>viewer.close());
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});viewer.addEventListener('close',()=>document.body.append(cursor));
+viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1);});
+
+measure();frame();spy();
 </script>
 </body>
 </html>
